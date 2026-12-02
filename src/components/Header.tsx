@@ -84,7 +84,7 @@ export const Header: React.FC<HeaderProps> = ({
                 onClick={onOpenAccount}
                 className="hover:text-stone-950 transition-colors duration-200 whitespace-nowrap shrink-0 cursor-pointer relative after:absolute after:left-0 after:-bottom-1 after:h-[1.5px] after:w-0 hover:after:w-full after:bg-stone-950 after:transition-all after:duration-300"
               >
-                {currentUser ? currentUser.name.split(' ')[0] : 'Account'}
+                {currentUser ? currentUser.name.split(' ')[0] : 'Prosper'}
               </button>
             </nav>
 

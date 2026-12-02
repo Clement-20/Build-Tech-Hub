@@ -27,8 +27,8 @@ import {
 
 const INITIAL_DEMO_USER: UserProfile = {
   id: 'usr-vance-construction',
-  name: 'Alex Vance',
-  email: 'alex@vanceconstruction.ng',
+  name: 'Prosper Vance',
+  email: 'prosper@vanceconstruction.ng',
   companyName: 'Vance Infrastructure Ltd',
   phone: '0803 382 9102',
   licenseNumber: 'RC-1092831 / SONCAP',
@@ -39,7 +39,7 @@ const INITIAL_DEMO_USER: UserProfile = {
     {
       id: 'addr-lekki-site',
       label: 'Main Jobsite - Lekki Peninsula Phase 1',
-      recipientName: 'Alex Vance (Site Director)',
+      recipientName: 'Prosper Vance (Site Director)',
       recipientPhone: '0803 382 9102',
       street: 'Plot 14 Admiralty Way, Lekki Phase 1',
       city: 'Lekki / Lagos',
