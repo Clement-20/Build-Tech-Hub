@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Calculator, Check, ShoppingCart, Box, Layers, Home } from 'lucide-react';
+import { Check, ArrowUpRight } from 'lucide-react';
 import { Product } from '../types';
 
 interface CalculatorsProps {
@@ -19,11 +19,11 @@ export const Calculators: React.FC<CalculatorsProps> = ({ products, onAddToCart 
   // Framing state
   const [wallLength, setWallLength] = useState<number>(60);
   const [wallHeight, setWallHeight] = useState<number>(9);
-  const [studSpacing, setStudSpacing] = useState<16 | 24>(16);
+  const [studSpacing] = useState<16 | 24>(16);
 
   // Roofing state
   const [roofArea, setRoofArea] = useState<number>(1800);
-  const [roofPitch, setRoofPitch] = useState<number>(1.05);
+  const [roofPitch] = useState<number>(1.05);
 
   // Concrete calculation outputs
   const cubicFeet = slabLength * slabWidth * (slabDepth / 12);
@@ -58,8 +58,8 @@ export const Calculators: React.FC<CalculatorsProps> = ({ products, onAddToCart 
       onAddToCart(rebarProd, rebarBarsNeeded, `Y16 Rebar Mesh for ${slabLength}x${slabWidth}ft slab`);
     }
 
-    setAddedSuccessMessage(`Added ${bagsNeeded} Dangote cement bags & ${rebarBarsNeeded} Y16 rebar lengths!`);
-    setTimeout(() => setAddedSuccessMessage(null), 3000);
+    setAddedSuccessMessage(`Added ${bagsNeeded} Dangote cement bags & ${rebarBarsNeeded} Y16 rebar lengths to order.`);
+    setTimeout(() => setAddedSuccessMessage(null), 3200);
   };
 
   const handleAddFramingToCart = () => {
@@ -79,8 +79,8 @@ export const Calculators: React.FC<CalculatorsProps> = ({ products, onAddToCart 
       onAddToCart(drywallProd, drywallSheets, `Wall Sheathing: ${drywallSheets} sheets`);
     }
 
-    setAddedSuccessMessage(`Added ${wallStuds} hardwood studs & ${drywallSheets} drywall sheets!`);
-    setTimeout(() => setAddedSuccessMessage(null), 3000);
+    setAddedSuccessMessage(`Added ${wallStuds} hardwood studs & ${drywallSheets} drywall sheets to order.`);
+    setTimeout(() => setAddedSuccessMessage(null), 3200);
   };
 
   const handleAddRoofingToCart = () => {
@@ -93,329 +93,341 @@ export const Calculators: React.FC<CalculatorsProps> = ({ products, onAddToCart 
       onAddToCart(roofingProd, sheetsNeeded, `Roof Area: ${adjustedRoofArea} sq ft (${roofingSquares} Squares)`);
     }
 
-    setAddedSuccessMessage(`Added ${sheetsNeeded} aluminum roofing sheets to cart!`);
-    setTimeout(() => setAddedSuccessMessage(null), 3000);
+    setAddedSuccessMessage(`Added ${sheetsNeeded} longspan aluminum roofing sheets to order.`);
+    setTimeout(() => setAddedSuccessMessage(null), 3200);
   };
 
   return (
-    <div className="bg-white border border-slate-200 rounded-3xl p-6 sm:p-8 shadow-sm my-8 text-slate-900">
-      {/* Header */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-5 border-b border-slate-200">
-        <div>
-          <div className="inline-flex items-center gap-1.5 px-3 py-1 bg-orange-50 border border-orange-200 text-orange-700 font-bold text-xs rounded-full mb-1.5">
-            <Calculator className="w-3.5 h-3.5" />
-            <span>Jobsite Material Estimator</span>
+    <section className="py-16 md:py-24">
+      <div className="doppelrand-shell">
+        <div className="doppelrand-core p-6 sm:p-10 lg:p-12">
+          {/* Header & Segmented Mode Controls */}
+          <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 pb-8 border-b border-black/[0.06]">
+            <div className="space-y-2">
+              <div className="flex items-center gap-2 text-xs font-medium text-stone-500">
+                <span className="text-orange-600 font-semibold">02. Jobsite Engineering Tools</span>
+                <span aria-hidden="true">·</span>
+                <span>Parametric Structural Calculators</span>
+              </div>
+              <h2 className="text-2xl sm:text-3xl font-bold text-stone-950 tracking-tight font-display">
+                Dimensional Material Takeoff Estimator
+              </h2>
+              <p className="text-sm text-stone-600 max-w-xl">
+                Dial in your structural slab, wall framing, or roof footprint dimensions to compute required cement bags, rebar lengths, and sheets.
+              </p>
+            </div>
+
+            {/* Functional Segmented Tab Bar */}
+            <div className="flex bg-stone-100 p-1 rounded-full self-start shrink-0">
+              <button
+                type="button"
+                onClick={() => setActiveTab('concrete')}
+                className={`px-4 py-2 rounded-full text-xs font-semibold transition-all duration-300 cursor-pointer whitespace-nowrap shrink-0 ${
+                  activeTab === 'concrete'
+                    ? 'bg-stone-950 text-white shadow-sm'
+                    : 'text-stone-600 hover:text-stone-950'
+                }`}
+              >
+                Concrete Slab
+              </button>
+
+              <button
+                type="button"
+                onClick={() => setActiveTab('framing')}
+                className={`px-4 py-2 rounded-full text-xs font-semibold transition-all duration-300 cursor-pointer whitespace-nowrap shrink-0 ${
+                  activeTab === 'framing'
+                    ? 'bg-stone-950 text-white shadow-sm'
+                    : 'text-stone-600 hover:text-stone-950'
+                }`}
+              >
+                Wall Framing
+              </button>
+
+              <button
+                type="button"
+                onClick={() => setActiveTab('roofing')}
+                className={`px-4 py-2 rounded-full text-xs font-semibold transition-all duration-300 cursor-pointer whitespace-nowrap shrink-0 ${
+                  activeTab === 'roofing'
+                    ? 'bg-stone-950 text-white shadow-sm'
+                    : 'text-stone-600 hover:text-stone-950'
+                }`}
+              >
+                Roofing Cladding
+              </button>
+            </div>
           </div>
-          <h2 className="text-xl sm:text-2xl font-black text-slate-900 tracking-tight">
-            Calculate Materials for Your Project
-          </h2>
-          <p className="text-xs sm:text-sm text-slate-500">
-            Enter your dimensions to estimate cement, steel rebar, timber, and roofing sheets.
-          </p>
-        </div>
 
-        {/* Tab Buttons */}
-        <div className="flex bg-slate-100 p-1 rounded-2xl self-start">
-          <button
-            onClick={() => setActiveTab('concrete')}
-            className={`flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-bold transition-all cursor-pointer ${
-              activeTab === 'concrete'
-                ? 'bg-white text-slate-900 shadow-sm'
-                : 'text-slate-600 hover:text-slate-900'
-            }`}
-          >
-            <Box className="w-3.5 h-3.5 text-orange-500" />
-            <span>Concrete Slab</span>
-          </button>
+          {/* Calculator Body */}
+          <div className="pt-8">
+            {/* CONCRETE TAB */}
+            {activeTab === 'concrete' && (
+              <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+                {/* Sliders */}
+                <div className="lg:col-span-6 space-y-6">
+                  <div className="space-y-4">
+                    <div>
+                      <div className="flex justify-between text-xs font-medium text-stone-600 mb-2">
+                        <span>Slab Length</span>
+                        <span className="font-mono font-bold text-stone-950 tabular-nums">{slabLength} ft</span>
+                      </div>
+                      <input
+                        type="range"
+                        min="10"
+                        max="100"
+                        value={slabLength}
+                        onChange={(e) => setSlabLength(Number(e.target.value))}
+                        className="w-full accent-orange-600 cursor-pointer"
+                      />
+                    </div>
 
-          <button
-            onClick={() => setActiveTab('framing')}
-            className={`flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-bold transition-all cursor-pointer ${
-              activeTab === 'framing'
-                ? 'bg-white text-slate-900 shadow-sm'
-                : 'text-slate-600 hover:text-slate-900'
-            }`}
-          >
-            <Layers className="w-3.5 h-3.5 text-orange-500" />
-            <span>Wall Framing</span>
-          </button>
+                    <div>
+                      <div className="flex justify-between text-xs font-medium text-stone-600 mb-2">
+                        <span>Slab Width</span>
+                        <span className="font-mono font-bold text-stone-950 tabular-nums">{slabWidth} ft</span>
+                      </div>
+                      <input
+                        type="range"
+                        min="10"
+                        max="80"
+                        value={slabWidth}
+                        onChange={(e) => setSlabWidth(Number(e.target.value))}
+                        className="w-full accent-orange-600 cursor-pointer"
+                      />
+                    </div>
 
-          <button
-            onClick={() => setActiveTab('roofing')}
-            className={`flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-bold transition-all cursor-pointer ${
-              activeTab === 'roofing'
-                ? 'bg-white text-slate-900 shadow-sm'
-                : 'text-slate-600 hover:text-slate-900'
-            }`}
-          >
-            <Home className="w-3.5 h-3.5 text-orange-500" />
-            <span>Roofing</span>
-          </button>
+                    <div>
+                      <div className="flex justify-between text-xs font-medium text-stone-600 mb-2">
+                        <span>Pour Thickness / Depth</span>
+                        <span className="font-mono font-bold text-stone-950 tabular-nums">{slabDepth} inches</span>
+                      </div>
+                      <div className="grid grid-cols-3 gap-2.5">
+                        {[4, 6, 8].map((depth) => (
+                          <button
+                            key={depth}
+                            type="button"
+                            onClick={() => setSlabDepth(depth)}
+                            className={`py-2.5 px-3 rounded-full text-xs font-semibold transition-all duration-300 cursor-pointer whitespace-nowrap ${
+                              slabDepth === depth
+                                ? 'bg-stone-950 text-white'
+                                : 'bg-stone-100 text-stone-600 hover:bg-stone-200/70'
+                            }`}
+                          >
+                            {depth}&quot; ({depth === 4 ? 'Standard' : depth === 6 ? 'Heavy Load' : 'Raft Slab'})
+                          </button>
+                        ))}
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                {/* Output Summary Card */}
+                <div className="lg:col-span-6 bg-stone-50/90 ring-1 ring-black/[0.05] rounded-3xl p-6 sm:p-8 space-y-6">
+                  <div className="flex items-center justify-between text-xs text-stone-500">
+                    <span className="font-semibold text-stone-900">Computed Material Takeoff</span>
+                    <span className="font-mono tabular-nums">
+                      {cubicYards} cu yd · {(slabLength * slabWidth).toLocaleString()} sq ft
+                    </span>
+                  </div>
+
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div className="bg-white p-5 rounded-2xl ring-1 ring-black/[0.05] space-y-1">
+                      <span className="text-xs text-stone-500 block">Portland Cement (50kg)</span>
+                      <div className="text-2xl font-bold text-stone-950 font-mono tabular-nums">
+                        {bagsNeeded} <span className="text-xs font-normal text-stone-500">bags</span>
+                      </div>
+                      <span className="text-[11px] text-stone-500 block">
+                        Dangote Grade 42.5N · NIS 444-1
+                      </span>
+                    </div>
+
+                    <div className="bg-white p-5 rounded-2xl ring-1 ring-black/[0.05] space-y-1">
+                      <span className="text-xs text-stone-500 block">Y16 Deformed Rebar</span>
+                      <div className="text-2xl font-bold text-stone-950 font-mono tabular-nums">
+                        {rebarBarsNeeded} <span className="text-xs font-normal text-stone-500">lengths (12m)</span>
+                      </div>
+                      <span className="text-[11px] text-stone-500 block">
+                        FeE 500 High-Yield Grid Mesh
+                      </span>
+                    </div>
+                  </div>
+
+                  <button
+                    type="button"
+                    onClick={handleAddConcreteToCart}
+                    className="group w-full pl-6 pr-2 py-2 bg-orange-600 hover:bg-orange-500 active:scale-[0.98] text-white font-semibold text-xs sm:text-sm rounded-full transition-all duration-500 ease-[cubic-bezier(0.32,0.72,0,1)] flex items-center justify-between cursor-pointer"
+                  >
+                    <span>Add Calculated Slab Materials to Order</span>
+                    <span className="w-8 h-8 rounded-full bg-black/15 flex items-center justify-center transition-transform duration-500 ease-[cubic-bezier(0.32,0.72,0,1)] group-hover:translate-x-0.5 group-hover:-translate-y-0.5">
+                      <ArrowUpRight className="w-4 h-4 stroke-[1.75]" />
+                    </span>
+                  </button>
+
+                  {addedSuccessMessage && (
+                    <div className="px-4 py-3 bg-emerald-950 text-white text-xs rounded-2xl flex items-center gap-2.5 font-medium animate-spring-in">
+                      <Check className="w-4 h-4 text-emerald-400 stroke-[2]" />
+                      <span>{addedSuccessMessage}</span>
+                    </div>
+                  )}
+                </div>
+              </div>
+            )}
+
+            {/* FRAMING TAB */}
+            {activeTab === 'framing' && (
+              <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+                <div className="lg:col-span-6 space-y-6">
+                  <div>
+                    <div className="flex justify-between text-xs font-medium text-stone-600 mb-2">
+                      <span>Linear Wall Length</span>
+                      <span className="font-mono font-bold text-stone-950 tabular-nums">{wallLength} ft</span>
+                    </div>
+                    <input
+                      type="range"
+                      min="10"
+                      max="150"
+                      value={wallLength}
+                      onChange={(e) => setWallLength(Number(e.target.value))}
+                      className="w-full accent-orange-600 cursor-pointer"
+                    />
+                  </div>
+
+                  <div>
+                    <div className="flex justify-between text-xs font-medium text-stone-600 mb-2">
+                      <span>Ceiling Height</span>
+                      <span className="font-mono font-bold text-stone-950 tabular-nums">{wallHeight} ft</span>
+                    </div>
+                    <div className="grid grid-cols-3 gap-2.5">
+                      {[8, 9, 10].map((h) => (
+                        <button
+                          key={h}
+                          type="button"
+                          onClick={() => setWallHeight(h)}
+                          className={`py-2.5 px-3 rounded-full text-xs font-semibold transition-all duration-300 cursor-pointer whitespace-nowrap ${
+                            wallHeight === h
+                              ? 'bg-stone-950 text-white'
+                              : 'bg-stone-100 text-stone-600 hover:bg-stone-200/70'
+                          }`}
+                        >
+                          {h} ft Height
+                        </button>
+                      ))}
+                    </div>
+                  </div>
+                </div>
+
+                <div className="lg:col-span-6 bg-stone-50/90 ring-1 ring-black/[0.05] rounded-3xl p-6 sm:p-8 space-y-6">
+                  <div className="flex items-center justify-between text-xs text-stone-500">
+                    <span className="font-semibold text-stone-900">Framing &amp; Sheathing Breakdown</span>
+                    <span className="font-mono tabular-nums">{wallArea.toLocaleString()} sq ft surface</span>
+                  </div>
+
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div className="bg-white p-5 rounded-2xl ring-1 ring-black/[0.05] space-y-1">
+                      <span className="text-xs text-stone-500 block">2x6 Seasoned Hardwood</span>
+                      <div className="text-2xl font-bold text-stone-950 font-mono tabular-nums">
+                        {wallStuds} <span className="text-xs font-normal text-stone-500">pieces (12ft)</span>
+                      </div>
+                      <span className="text-[11px] text-stone-500 block">Kiln-Dried Anti-Termite</span>
+                    </div>
+
+                    <div className="bg-white p-5 rounded-2xl ring-1 ring-black/[0.05] space-y-1">
+                      <span className="text-xs text-stone-500 block">Type X Gypsum Board</span>
+                      <div className="text-2xl font-bold text-stone-950 font-mono tabular-nums">
+                        {drywallSheets} <span className="text-xs font-normal text-stone-500">sheets (4x8ft)</span>
+                      </div>
+                      <span className="text-[11px] text-stone-500 block">5/8&quot; Fire-Rated Assembly</span>
+                    </div>
+                  </div>
+
+                  <button
+                    type="button"
+                    onClick={handleAddFramingToCart}
+                    className="group w-full pl-6 pr-2 py-2 bg-orange-600 hover:bg-orange-500 active:scale-[0.98] text-white font-semibold text-xs sm:text-sm rounded-full transition-all duration-500 ease-[cubic-bezier(0.32,0.72,0,1)] flex items-center justify-between cursor-pointer"
+                  >
+                    <span>Add Framing Timber &amp; Boards to Order</span>
+                    <span className="w-8 h-8 rounded-full bg-black/15 flex items-center justify-center transition-transform duration-500 ease-[cubic-bezier(0.32,0.72,0,1)] group-hover:translate-x-0.5 group-hover:-translate-y-0.5">
+                      <ArrowUpRight className="w-4 h-4 stroke-[1.75]" />
+                    </span>
+                  </button>
+
+                  {addedSuccessMessage && (
+                    <div className="px-4 py-3 bg-emerald-950 text-white text-xs rounded-2xl flex items-center gap-2.5 font-medium animate-spring-in">
+                      <Check className="w-4 h-4 text-emerald-400 stroke-[2]" />
+                      <span>{addedSuccessMessage}</span>
+                    </div>
+                  )}
+                </div>
+              </div>
+            )}
+
+            {/* ROOFING TAB */}
+            {activeTab === 'roofing' && (
+              <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+                <div className="lg:col-span-6 space-y-6">
+                  <div>
+                    <div className="flex justify-between text-xs font-medium text-stone-600 mb-2">
+                      <span>Building Roof Footprint Area</span>
+                      <span className="font-mono font-bold text-stone-950 tabular-nums">{roofArea.toLocaleString()} sq ft</span>
+                    </div>
+                    <input
+                      type="range"
+                      min="500"
+                      max="5000"
+                      step="50"
+                      value={roofArea}
+                      onChange={(e) => setRoofArea(Number(e.target.value))}
+                      className="w-full accent-orange-600 cursor-pointer"
+                    />
+                  </div>
+                </div>
+
+                <div className="lg:col-span-6 bg-stone-50/90 ring-1 ring-black/[0.05] rounded-3xl p-6 sm:p-8 space-y-6">
+                  <div className="flex items-center justify-between text-xs text-stone-500">
+                    <span className="font-semibold text-stone-900">Roofing Cladding Takeoff</span>
+                    <span className="font-mono tabular-nums">{adjustedRoofArea.toLocaleString()} sq ft pitched</span>
+                  </div>
+
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div className="bg-white p-5 rounded-2xl ring-1 ring-black/[0.05] space-y-1">
+                      <span className="text-xs text-stone-500 block">0.55mm Longspan Sheets</span>
+                      <div className="text-2xl font-bold text-stone-950 font-mono tabular-nums">
+                        {sheetsNeeded} <span className="text-xs font-normal text-stone-500">sheets (12ft)</span>
+                      </div>
+                      <span className="text-[11px] text-stone-500 block">Metcoppo PVDF Anti-Fade</span>
+                    </div>
+
+                    <div className="bg-white p-5 rounded-2xl ring-1 ring-black/[0.05] space-y-1">
+                      <span className="text-xs text-stone-500 block">Total Roofing Squares</span>
+                      <div className="text-2xl font-bold text-stone-950 font-mono tabular-nums">
+                        {roofingSquares} <span className="text-xs font-normal text-stone-500">squares</span>
+                      </div>
+                      <span className="text-[11px] text-stone-500 block">Includes 5% pitch factor</span>
+                    </div>
+                  </div>
+
+                  <button
+                    type="button"
+                    onClick={handleAddRoofingToCart}
+                    className="group w-full pl-6 pr-2 py-2 bg-orange-600 hover:bg-orange-500 active:scale-[0.98] text-white font-semibold text-xs sm:text-sm rounded-full transition-all duration-500 ease-[cubic-bezier(0.32,0.72,0,1)] flex items-center justify-between cursor-pointer"
+                  >
+                    <span>Add Longspan Aluminum Sheets to Order</span>
+                    <span className="w-8 h-8 rounded-full bg-black/15 flex items-center justify-center transition-transform duration-500 ease-[cubic-bezier(0.32,0.72,0,1)] group-hover:translate-x-0.5 group-hover:-translate-y-0.5">
+                      <ArrowUpRight className="w-4 h-4 stroke-[1.75]" />
+                    </span>
+                  </button>
+
+                  {addedSuccessMessage && (
+                    <div className="px-4 py-3 bg-emerald-950 text-white text-xs rounded-2xl flex items-center gap-2.5 font-medium animate-spring-in">
+                      <Check className="w-4 h-4 text-emerald-400 stroke-[2]" />
+                      <span>{addedSuccessMessage}</span>
+                    </div>
+                  )}
+                </div>
+              </div>
+            )}
+          </div>
         </div>
       </div>
-
-      {/* Calculator Body */}
-      <div className="pt-6">
-        {/* CONCRETE TAB */}
-        {activeTab === 'concrete' && (
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-8 items-center">
-            {/* Inputs */}
-            <div className="space-y-4">
-              <h3 className="font-bold text-sm text-slate-800">Slab Dimensions</h3>
-
-              <div className="space-y-3 text-xs">
-                <div>
-                  <div className="flex justify-between font-semibold text-slate-700 mb-1">
-                    <span>Length (ft):</span>
-                    <span className="font-mono font-bold text-slate-900">{slabLength} ft</span>
-                  </div>
-                  <input
-                    type="range"
-                    min="10"
-                    max="100"
-                    value={slabLength}
-                    onChange={(e) => setSlabLength(Number(e.target.value))}
-                    className="w-full accent-orange-500 cursor-pointer"
-                  />
-                </div>
-
-                <div>
-                  <div className="flex justify-between font-semibold text-slate-700 mb-1">
-                    <span>Width (ft):</span>
-                    <span className="font-mono font-bold text-slate-900">{slabWidth} ft</span>
-                  </div>
-                  <input
-                    type="range"
-                    min="10"
-                    max="80"
-                    value={slabWidth}
-                    onChange={(e) => setSlabWidth(Number(e.target.value))}
-                    className="w-full accent-orange-500 cursor-pointer"
-                  />
-                </div>
-
-                <div>
-                  <div className="flex justify-between font-semibold text-slate-700 mb-1">
-                    <span>Depth / Thickness (inches):</span>
-                    <span className="font-mono font-bold text-slate-900">{slabDepth} inches</span>
-                  </div>
-                  <div className="grid grid-cols-3 gap-2 mt-1">
-                    {[4, 6, 8].map((depth) => (
-                      <button
-                        key={depth}
-                        type="button"
-                        onClick={() => setSlabDepth(depth)}
-                        className={`py-1.5 rounded-lg border text-xs font-bold transition-all cursor-pointer ${
-                          slabDepth === depth
-                            ? 'bg-orange-50 border-orange-500 text-orange-700'
-                            : 'bg-slate-50 border-slate-200 text-slate-600 hover:bg-slate-100'
-                        }`}
-                      >
-                        {depth}&quot; ({depth === 4 ? 'Standard' : depth === 6 ? 'Heavy Duty' : 'Foundation'})
-                      </button>
-                    ))}
-                  </div>
-                </div>
-              </div>
-            </div>
-
-            {/* Output Summary Card */}
-            <div className="bg-slate-50 border border-slate-200 rounded-2xl p-5 space-y-4">
-              <h4 className="font-bold text-xs uppercase tracking-wider text-slate-500">
-                Calculated Material Needs
-              </h4>
-
-              <div className="grid grid-cols-2 gap-3">
-                <div className="bg-white p-3 rounded-xl border border-slate-200">
-                  <span className="text-[11px] text-slate-500 block">Cement Bags (50kg)</span>
-                  <span className="text-xl font-black text-slate-900 font-mono">
-                    {bagsNeeded} <span className="text-xs font-normal text-slate-500">bags</span>
-                  </span>
-                  <span className="text-[10px] text-emerald-600 font-medium block mt-0.5">
-                    Dangote Grade 42.5N
-                  </span>
-                </div>
-
-                <div className="bg-white p-3 rounded-xl border border-slate-200">
-                  <span className="text-[11px] text-slate-500 block">Y16 Rebar Lengths</span>
-                  <span className="text-xl font-black text-slate-900 font-mono">
-                    {rebarBarsNeeded} <span className="text-xs font-normal text-slate-500">lengths (12m)</span>
-                  </span>
-                  <span className="text-[10px] text-emerald-600 font-medium block mt-0.5">
-                    High-Yield Steel
-                  </span>
-                </div>
-              </div>
-
-              <div className="text-xs text-slate-600 pt-1">
-                Volume: <strong>{cubicYards} cubic yards</strong> ({slabLength * slabWidth} sq ft area)
-              </div>
-
-              <button
-                onClick={handleAddConcreteToCart}
-                className="w-full py-3 bg-orange-500 hover:bg-orange-600 active:scale-95 text-white font-bold text-xs rounded-xl shadow-md shadow-orange-500/20 transition-all flex items-center justify-center gap-2 cursor-pointer"
-              >
-                <ShoppingCart className="w-4 h-4" />
-                <span>Add Calculated Materials to Cart</span>
-              </button>
-
-              {addedSuccessMessage && (
-                <div className="p-2.5 bg-emerald-50 text-emerald-800 text-xs rounded-xl flex items-center gap-2 font-medium border border-emerald-200 animate-fadeIn">
-                  <Check className="w-4 h-4 text-emerald-600" />
-                  <span>{addedSuccessMessage}</span>
-                </div>
-              )}
-            </div>
-          </div>
-        )}
-
-        {/* FRAMING TAB */}
-        {activeTab === 'framing' && (
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-8 items-center">
-            <div className="space-y-4">
-              <h3 className="font-bold text-sm text-slate-800">Wall Framing Parameters</h3>
-              <div className="space-y-3 text-xs">
-                <div>
-                  <div className="flex justify-between font-semibold text-slate-700 mb-1">
-                    <span>Wall Total Length:</span>
-                    <span className="font-mono font-bold text-slate-900">{wallLength} ft</span>
-                  </div>
-                  <input
-                    type="range"
-                    min="10"
-                    max="150"
-                    value={wallLength}
-                    onChange={(e) => setWallLength(Number(e.target.value))}
-                    className="w-full accent-orange-500 cursor-pointer"
-                  />
-                </div>
-
-                <div>
-                  <div className="flex justify-between font-semibold text-slate-700 mb-1">
-                    <span>Wall Height:</span>
-                    <span className="font-mono font-bold text-slate-900">{wallHeight} ft</span>
-                  </div>
-                  <div className="grid grid-cols-3 gap-2 mt-1">
-                    {[8, 9, 10].map((h) => (
-                      <button
-                        key={h}
-                        type="button"
-                        onClick={() => setWallHeight(h)}
-                        className={`py-1.5 rounded-lg border text-xs font-bold transition-all cursor-pointer ${
-                          wallHeight === h
-                            ? 'bg-orange-50 border-orange-500 text-orange-700'
-                            : 'bg-slate-50 border-slate-200 text-slate-600 hover:bg-slate-100'
-                        }`}
-                      >
-                        {h} ft Ceiling
-                      </button>
-                    ))}
-                  </div>
-                </div>
-              </div>
-            </div>
-
-            <div className="bg-slate-50 border border-slate-200 rounded-2xl p-5 space-y-4">
-              <h4 className="font-bold text-xs uppercase tracking-wider text-slate-500">
-                Framing & Drywall Breakdown
-              </h4>
-              <div className="grid grid-cols-2 gap-3">
-                <div className="bg-white p-3 rounded-xl border border-slate-200">
-                  <span className="text-[11px] text-slate-500 block">2x6 Timber Studs</span>
-                  <span className="text-xl font-black text-slate-900 font-mono">
-                    {wallStuds} <span className="text-xs font-normal text-slate-500">pieces</span>
-                  </span>
-                </div>
-                <div className="bg-white p-3 rounded-xl border border-slate-200">
-                  <span className="text-[11px] text-slate-500 block">Drywall Sheets</span>
-                  <span className="text-xl font-black text-slate-900 font-mono">
-                    {drywallSheets} <span className="text-xs font-normal text-slate-500">sheets</span>
-                  </span>
-                </div>
-              </div>
-
-              <button
-                onClick={handleAddFramingToCart}
-                className="w-full py-3 bg-orange-500 hover:bg-orange-600 active:scale-95 text-white font-bold text-xs rounded-xl shadow-md shadow-orange-500/20 transition-all flex items-center justify-center gap-2 cursor-pointer"
-              >
-                <ShoppingCart className="w-4 h-4" />
-                <span>Add Studs & Drywall to Cart</span>
-              </button>
-
-              {addedSuccessMessage && (
-                <div className="p-2.5 bg-emerald-50 text-emerald-800 text-xs rounded-xl flex items-center gap-2 font-medium border border-emerald-200 animate-fadeIn">
-                  <Check className="w-4 h-4 text-emerald-600" />
-                  <span>{addedSuccessMessage}</span>
-                </div>
-              )}
-            </div>
-          </div>
-        )}
-
-        {/* ROOFING TAB */}
-        {activeTab === 'roofing' && (
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-8 items-center">
-            <div className="space-y-4">
-              <h3 className="font-bold text-sm text-slate-800">Roof Area Dimensions</h3>
-              <div className="space-y-3 text-xs">
-                <div>
-                  <div className="flex justify-between font-semibold text-slate-700 mb-1">
-                    <span>Estimated Footprint Area:</span>
-                    <span className="font-mono font-bold text-slate-900">{roofArea} sq ft</span>
-                  </div>
-                  <input
-                    type="range"
-                    min="500"
-                    max="5000"
-                    step="50"
-                    value={roofArea}
-                    onChange={(e) => setRoofArea(Number(e.target.value))}
-                    className="w-full accent-orange-500 cursor-pointer"
-                  />
-                </div>
-              </div>
-            </div>
-
-            <div className="bg-slate-50 border border-slate-200 rounded-2xl p-5 space-y-4">
-              <h4 className="font-bold text-xs uppercase tracking-wider text-slate-500">
-                Roofing Sheet Takeoff
-              </h4>
-              <div className="grid grid-cols-2 gap-3">
-                <div className="bg-white p-3 rounded-xl border border-slate-200">
-                  <span className="text-[11px] text-slate-500 block">Aluminum Sheets</span>
-                  <span className="text-xl font-black text-slate-900 font-mono">
-                    {sheetsNeeded} <span className="text-xs font-normal text-slate-500">sheets</span>
-                  </span>
-                  <span className="text-[10px] text-emerald-600 font-medium block mt-0.5">
-                    0.55mm Metcoppo Longspan
-                  </span>
-                </div>
-                <div className="bg-white p-3 rounded-xl border border-slate-200">
-                  <span className="text-[11px] text-slate-500 block">Roofing Squares</span>
-                  <span className="text-xl font-black text-slate-900 font-mono">
-                    {roofingSquares} <span className="text-xs font-normal text-slate-500">SQ</span>
-                  </span>
-                </div>
-              </div>
-
-              <button
-                onClick={handleAddRoofingToCart}
-                className="w-full py-3 bg-orange-500 hover:bg-orange-600 active:scale-95 text-white font-bold text-xs rounded-xl shadow-md shadow-orange-500/20 transition-all flex items-center justify-center gap-2 cursor-pointer"
-              >
-                <ShoppingCart className="w-4 h-4" />
-                <span>Add Roofing Sheets to Cart</span>
-              </button>
-
-              {addedSuccessMessage && (
-                <div className="p-2.5 bg-emerald-50 text-emerald-800 text-xs rounded-xl flex items-center gap-2 font-medium border border-emerald-200 animate-fadeIn">
-                  <Check className="w-4 h-4 text-emerald-600" />
-                  <span>{addedSuccessMessage}</span>
-                </div>
-              )}
-            </div>
-          </div>
-        )}
-      </div>
-    </div>
+    </section>
   );
 };

@@ -18,7 +18,7 @@ export const INITIAL_PRODUCTS: Product[] = [
     inStock: true,
     stockCount: 140,
     leadTime: 'Same-day Flatbed Delivery (Lagos/Ogun)',
-    image: 'https://images.unsplash.com/photo-1504307651254-35680f356dfd?auto=format&fit=crop&w=800&q=80',
+    image: '/src/assets/images/material_structural_steel_1796232541655.jpg',
     specifications: {
       'Grade': 'ASTM A36 / NIS Structural Steel',
       'Depth': '8.14 in (206 mm)',
@@ -50,7 +50,7 @@ export const INITIAL_PRODUCTS: Product[] = [
     inStock: true,
     stockCount: 2800,
     leadTime: 'Same-day Crane Unload',
-    image: 'https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=800&q=80',
+    image: '/src/assets/images/material_structural_steel_1796232541655.jpg',
     specifications: {
       'Grade': 'FeE 500 / High-Yield Ribbed Rebar',
       'Diameter': '16 mm (Y16)',
@@ -81,7 +81,7 @@ export const INITIAL_PRODUCTS: Product[] = [
     inStock: true,
     stockCount: 3400,
     leadTime: 'Same-day Delivery',
-    image: 'https://images.unsplash.com/photo-1504307651254-35680f356dfd?auto=format&fit=crop&w=800&q=80',
+    image: '/src/assets/images/material_structural_steel_1796232541655.jpg',
     specifications: {
       'Grade': 'FeE 500 High-Yield',
       'Diameter': '12 mm (Y12)',
@@ -110,7 +110,7 @@ export const INITIAL_PRODUCTS: Product[] = [
     inStock: true,
     stockCount: 1500,
     leadTime: 'Crane Truck Dispatch',
-    image: 'https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=800&q=80',
+    image: '/src/assets/images/material_structural_steel_1796232541655.jpg',
     specifications: {
       'Grade': 'FeE 500 High-Yield Structural Rebar',
       'Diameter': '20 mm (Y20)',
@@ -139,7 +139,7 @@ export const INITIAL_PRODUCTS: Product[] = [
     inStock: true,
     stockCount: 220,
     leadTime: 'Flatbed Delivery',
-    image: 'https://images.unsplash.com/photo-1504307651254-35680f356dfd?auto=format&fit=crop&w=800&q=80',
+    image: '/src/assets/images/material_structural_steel_1796232541655.jpg',
     specifications: {
       'Mesh Reference': 'BRC No. 142',
       'Wire Gauge': '6 mm Wire Diameter',
@@ -169,7 +169,7 @@ export const INITIAL_PRODUCTS: Product[] = [
     inStock: true,
     stockCount: 4500,
     leadTime: 'Express Direct Depot Dispatch',
-    image: 'https://images.unsplash.com/photo-1589939705384-5185137a7f0f?auto=format&fit=crop&w=800&q=80',
+    image: '/src/assets/images/material_portland_cement_1796232572619.jpg',
     specifications: {
       'Type': 'CEM II/A-LL 42.5N High Strength',
       'Compressive Strength': '42.5 N/mm² at 28 Days',
@@ -200,7 +200,7 @@ export const INITIAL_PRODUCTS: Product[] = [
     inStock: true,
     stockCount: 3200,
     leadTime: 'Same-day Dispatch',
-    image: 'https://images.unsplash.com/photo-1504307651254-35680f356dfd?auto=format&fit=crop&w=800&q=80',
+    image: '/src/assets/images/material_portland_cement_1796232572619.jpg',
     specifications: {
       'Type': 'CEM I 42.5R High Early Strength',
       'Compressive Strength': '42.5 N/mm²',
@@ -230,7 +230,7 @@ export const INITIAL_PRODUCTS: Product[] = [
     inStock: true,
     stockCount: 3800,
     leadTime: 'Depot Direct Dispatch',
-    image: 'https://images.unsplash.com/photo-1589939705384-5185137a7f0f?auto=format&fit=crop&w=800&q=80',
+    image: '/src/assets/images/material_portland_cement_1796232572619.jpg',
     specifications: {
       'Type': 'CEM II 42.5N High Performance',
       'Compressive Strength': '42.5 N/mm²',
@@ -259,7 +259,7 @@ export const INITIAL_PRODUCTS: Product[] = [
     inStock: true,
     stockCount: 1200,
     leadTime: 'Tipper Truck Dispatch',
-    image: 'https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=800&q=80',
+    image: '/src/assets/images/material_portland_cement_1796232572619.jpg',
     specifications: {
       'Size': '3/4 in (20 mm) Crushed Granite',
       'Grading': 'Washed & Dust-Free',
@@ -288,7 +288,7 @@ export const INITIAL_PRODUCTS: Product[] = [
     inStock: true,
     stockCount: 15000,
     leadTime: 'Same-day Truck Dispatch',
-    image: 'https://images.unsplash.com/photo-1504307651254-35680f356dfd?auto=format&fit=crop&w=800&q=80',
+    image: '/src/assets/images/material_portland_cement_1796232572619.jpg',
     specifications: {
       'Dimensions': '9 in x 9 in x 18 in (225 mm x 225 mm x 450 mm)',
       'Compressive Strength': '3.5 N/mm² Min (Vibrated Machine Moulded)',
@@ -317,7 +317,7 @@ export const INITIAL_PRODUCTS: Product[] = [
     inStock: true,
     stockCount: 840,
     leadTime: 'Same-day Jobsite Delivery',
-    image: 'https://images.unsplash.com/photo-1516455590571-18256e5bb9ff?auto=format&fit=crop&w=800&q=80',
+    image: '/src/assets/images/material_hardwood_timber_1796232536076.jpg',
     specifications: {
       'Species': 'Seasoned West African Hardwood',
       'Treatment': 'Anti-Termite & Fungal Chemical Treated',
@@ -346,7 +346,7 @@ export const INITIAL_PRODUCTS: Product[] = [
     inStock: true,
     stockCount: 450,
     leadTime: 'Same-day Delivery',
-    image: 'https://images.unsplash.com/photo-1516455590571-18256e5bb9ff?auto=format&fit=crop&w=800&q=80',
+    image: '/src/assets/images/material_hardwood_timber_1796232536076.jpg',
     specifications: {
       'Thickness': '18 mm (3/4 in)',
       'Dimensions': '4 ft x 8 ft (1.22 m x 2.44 m)',
@@ -376,7 +376,7 @@ export const INITIAL_PRODUCTS: Product[] = [
     inStock: true,
     stockCount: 620,
     leadTime: 'Same-day Delivery',
-    image: 'https://images.unsplash.com/photo-1581092160607-ee22621dd758?auto=format&fit=crop&w=800&q=80',
+    image: '/src/assets/images/material_portland_cement_1796232572619.jpg',
     specifications: {
       'Thickness': '5/8 in (15.9 mm)',
       'Dimensions': '4 ft x 8 ft (1.22 m x 2.44 m)',
@@ -405,7 +405,7 @@ export const INITIAL_PRODUCTS: Product[] = [
     inStock: true,
     stockCount: 1100,
     leadTime: 'Same-day Delivery',
-    image: 'https://images.unsplash.com/photo-1581092160607-ee22621dd758?auto=format&fit=crop&w=800&q=80',
+    image: '/src/assets/images/material_portland_cement_1796232572619.jpg',
     specifications: {
       'Weight': '40 kg per bag',
       'Purity': '99% Pure Calcined Gypsum',
@@ -434,7 +434,7 @@ export const INITIAL_PRODUCTS: Product[] = [
     inStock: true,
     stockCount: 950,
     leadTime: 'Express Crane Drop',
-    image: 'https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=800&q=80',
+    image: '/src/assets/images/material_aluminum_roofing_1796232526699.jpg',
     specifications: {
       'Thickness': '0.55 mm Heavy Gauge',
       'Profile': 'Step-Tile Metcoppo Architectural Design',
@@ -464,7 +464,7 @@ export const INITIAL_PRODUCTS: Product[] = [
     inStock: true,
     stockCount: 4200,
     leadTime: 'Same-day Truck Dispatch',
-    image: 'https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=800&q=80',
+    image: '/src/assets/images/material_aluminum_roofing_1796232526699.jpg',
     specifications: {
       'Base Metal': 'Aluzinc Alloy Steel Panel (0.45mm)',
       'Surface': 'Natural Stone Chips & Clear Acrylic Overglaze',
@@ -493,7 +493,7 @@ export const INITIAL_PRODUCTS: Product[] = [
     inStock: true,
     stockCount: 85,
     leadTime: 'Same-day Delivery',
-    image: 'https://images.unsplash.com/photo-1544724569-5f546fd6f2b5?auto=format&fit=crop&w=800&q=80',
+    image: '/src/assets/images/material_electrical_plumbing_1796232552438.jpg',
     specifications: {
       'Conductor': '100% Pure Oxygen-Free Copper',
       'Size': '16 mm² 4-Core Armored (XLPE/SWA/PVC)',
@@ -523,7 +523,7 @@ export const INITIAL_PRODUCTS: Product[] = [
     inStock: true,
     stockCount: 650,
     leadTime: 'Same-day Delivery',
-    image: 'https://images.unsplash.com/photo-1544724569-5f546fd6f2b5?auto=format&fit=crop&w=800&q=80',
+    image: '/src/assets/images/material_electrical_plumbing_1796232552438.jpg',
     specifications: {
       'Conductor': '100% Annealed Pure Copper Conductors',
       'Size': '2.5 mm² Single Core PVC Insulated',
@@ -552,7 +552,7 @@ export const INITIAL_PRODUCTS: Product[] = [
     inStock: true,
     stockCount: 520,
     leadTime: 'Same-day Delivery',
-    image: 'https://images.unsplash.com/photo-1581092335397-9583fe92d232?auto=format&fit=crop&w=800&q=80',
+    image: '/src/assets/images/material_electrical_plumbing_1796232552438.jpg',
     specifications: {
       'Material': 'High-Impact Unplasticized PVC (uPVC)',
       'Diameter': '2 in (50.8 mm)',
@@ -581,7 +581,7 @@ export const INITIAL_PRODUCTS: Product[] = [
     inStock: true,
     stockCount: 75,
     leadTime: 'Crane Flatbed Delivery',
-    image: 'https://images.unsplash.com/photo-1581092335397-9583fe92d232?auto=format&fit=crop&w=800&q=80',
+    image: '/src/assets/images/material_electrical_plumbing_1796232552438.jpg',
     specifications: {
       'Capacity': '2,000 Liters (530 Gallons)',
       'Material': '100% Virgin LLDPE Polyethylene',
@@ -610,7 +610,7 @@ export const INITIAL_PRODUCTS: Product[] = [
     inStock: true,
     stockCount: 290,
     leadTime: 'Same-day Delivery',
-    image: 'https://images.unsplash.com/photo-1586864387967-d02ef85d93e8?auto=format&fit=crop&w=800&q=80',
+    image: '/src/assets/images/material_structural_steel_1796232541655.jpg',
     specifications: {
       'Diameter': '5/16 in',
       'Length': '6 in (152.4 mm)',
@@ -640,7 +640,7 @@ export const INITIAL_PRODUCTS: Product[] = [
     inStock: true,
     stockCount: 480,
     leadTime: 'Same-day Delivery',
-    image: 'https://images.unsplash.com/photo-1586864387967-d02ef85d93e8?auto=format&fit=crop&w=800&q=80',
+    image: '/src/assets/images/material_structural_steel_1796232541655.jpg',
     specifications: {
       'Shank Type': 'Twisted Spiral Shank 3.5in',
       'Head': 'Broad Leak-Proof Umbrella Cap',
@@ -669,7 +669,7 @@ export const INITIAL_PRODUCTS: Product[] = [
     inStock: true,
     stockCount: 18,
     leadTime: 'Same-day Express Delivery',
-    image: 'https://images.unsplash.com/photo-1504917595217-d4dc5ebe6122?auto=format&fit=crop&w=800&q=80',
+    image: '/src/assets/images/hero_architectural_materials_1796232677504.jpg',
     specifications: {
       'Engine': '73.5cc 2-Stroke Gas Engine (4.2 HP)',
       'Blade Capacity': '14 in (350 mm)',
@@ -699,7 +699,7 @@ export const INITIAL_PRODUCTS: Product[] = [
     inStock: true,
     stockCount: 32,
     leadTime: 'Express Delivery',
-    image: 'https://images.unsplash.com/photo-1504917595217-d4dc5ebe6122?auto=format&fit=crop&w=800&q=80',
+    image: '/src/assets/images/hero_architectural_materials_1796232677504.jpg',
     specifications: {
       'Engine': '5.5 HP 4-Stroke OHV Gasoline Engine',
       'Shaft Length': '6 meters (20 ft) Flexible Needle',

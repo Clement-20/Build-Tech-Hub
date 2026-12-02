@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Star, Plus, Minus, Check, ShoppingCart, Eye } from 'lucide-react';
+import { Plus, Minus, Check, ArrowUpRight, Layers } from 'lucide-react';
 import { Product } from '../types';
 
 interface ProductCardProps {
@@ -15,14 +15,16 @@ export const ProductCard: React.FC<ProductCardProps> = ({
 }) => {
   const [qty, setQty] = useState<number>(1);
   const [justAdded, setJustAdded] = useState<boolean>(false);
+  const [imgError, setImgError] = useState<boolean>(false);
 
   const maxDiscount = Math.max(...product.bulkDiscount.map((b) => b.discountPercent), 0);
+  const specSummary = Object.values(product.specifications).slice(0, 2).join(' · ');
 
   const handleAdd = (e: React.MouseEvent) => {
     e.stopPropagation();
     onAddToCart(product, qty);
     setJustAdded(true);
-    setTimeout(() => setJustAdded(false), 1500);
+    setTimeout(() => setJustAdded(false), 1400);
   };
 
   const handleIncrement = (e: React.MouseEvent) => {
@@ -36,140 +38,126 @@ export const ProductCard: React.FC<ProductCardProps> = ({
   };
 
   return (
-    <div
+    <article
       onClick={() => onQuickView(product)}
-      className="group bg-white rounded-2xl border border-slate-200 hover:border-orange-500/40 hover:shadow-lg transition-all duration-200 flex flex-col justify-between overflow-hidden cursor-pointer"
+      className="group doppelrand-shell transition-transform duration-500 ease-[cubic-bezier(0.32,0.72,0,1)] hover:-translate-y-1 cursor-pointer flex flex-col justify-between"
     >
-      {/* Product Image Area */}
-      <div className="relative aspect-square w-full bg-slate-100 overflow-hidden">
-        <img
-          src={product.image}
-          alt={product.name}
-          referrerPolicy="no-referrer"
-          className="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-300"
-        />
-
-        {/* Badges */}
-        <div className="absolute top-2.5 left-2.5 flex flex-col gap-1 items-start">
-          {product.isFeatured && (
-            <span className="px-2 py-0.5 bg-slate-900/80 backdrop-blur-sm text-white text-[10px] font-bold rounded-md uppercase tracking-wider">
-              Featured
-            </span>
+      <div className="doppelrand-core overflow-hidden flex-1 flex flex-col justify-between">
+        {/* Product Image Container (4:3 Aspect Ratio, Neutral Surface) */}
+        <div className="relative aspect-[4/3] w-full bg-stone-100 overflow-hidden">
+          {!imgError ? (
+            <img
+              src={product.image}
+              alt={product.name}
+              referrerPolicy="no-referrer"
+              onError={() => setImgError(true)}
+              className="w-full h-full object-cover object-center transition-transform duration-700 ease-[cubic-bezier(0.32,0.72,0,1)] group-hover:scale-105"
+            />
+          ) : (
+            <div className="w-full h-full flex flex-col items-center justify-center bg-gradient-to-br from-stone-100 to-stone-200/80 p-6 text-center">
+              <Layers className="w-7 h-7 text-stone-400 stroke-[1.25] mb-2" />
+              <span className="text-xs font-medium text-stone-500 line-clamp-1">{product.category}</span>
+            </div>
           )}
+
+          {/* Maximum 1 subtle top-left text tag (No badge clusters) */}
           {maxDiscount > 0 && (
-            <span className="px-2 py-0.5 bg-emerald-600 text-white text-[10px] font-bold rounded-md shadow-sm">
-              Save up to {maxDiscount}%
-            </span>
+            <div className="absolute top-3 left-3">
+              <span className="px-2.5 py-1 bg-white/90 backdrop-blur-md text-stone-900 text-[11px] font-mono font-semibold tabular-nums rounded-full">
+                Bulk Tier -{maxDiscount}%
+              </span>
+            </div>
           )}
         </div>
 
-        <div className="absolute top-2.5 right-2.5">
-          <span className="px-2 py-0.5 bg-white/90 backdrop-blur-sm text-slate-800 text-[10px] font-bold rounded-md border border-slate-200/60 shadow-sm">
-            {product.brand}
-          </span>
-        </div>
-
-        {/* In-stock indicator */}
-        <div className="absolute bottom-2.5 left-2.5">
-          <span className="px-2 py-0.5 bg-white/90 backdrop-blur-sm text-emerald-700 text-[10px] font-bold rounded-md flex items-center gap-1 shadow-sm">
-            <span className="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
-            In Stock ({product.inStockCount} {product.unit}s)
-          </span>
-        </div>
-      </div>
-
-      {/* Product Details Area */}
-      <div className="p-4 flex-1 flex flex-col justify-between space-y-3">
-        <div>
-          {/* Category & Rating */}
-          <div className="flex items-center justify-between text-xs mb-1">
-            <span className="text-[10px] font-bold uppercase tracking-wider text-slate-500">
-              {product.category}
-            </span>
-            <div className="flex items-center gap-1 text-amber-500 font-bold text-xs">
-              <Star className="w-3.5 h-3.5 fill-amber-400 text-amber-400" />
-              <span>{product.rating}</span>
-              <span className="text-slate-400 font-normal">({product.reviewsCount})</span>
-            </div>
-          </div>
-
-          {/* Product Name */}
-          <h3 className="text-sm font-bold text-slate-900 group-hover:text-orange-600 transition-colors line-clamp-2 leading-snug">
-            {product.name}
-          </h3>
-
-          {/* Key specs row */}
-          <div className="mt-2 flex flex-wrap gap-1">
-            {Object.entries(product.specifications).slice(0, 2).map(([key, val]) => (
-              <span
-                key={key}
-                className="inline-block text-[10px] bg-slate-100 text-slate-600 px-1.5 py-0.5 rounded font-medium truncate max-w-[140px]"
-              >
-                {val}
-              </span>
-            ))}
-          </div>
-        </div>
-
-        {/* Pricing & Add to Cart Footer */}
-        <div className="pt-2 border-t border-slate-100 space-y-2.5">
-          {/* Price display */}
-          <div>
-            <div className="flex items-baseline gap-1">
-              <span className="text-lg font-black text-slate-900 font-mono">
-                ₦{product.price.toLocaleString()}
-              </span>
-              <span className="text-xs text-slate-500 font-medium">/ {product.unit}</span>
-            </div>
-          </div>
-
-          {/* Quantity and Add to Cart Row */}
-          <div className="flex items-center gap-2" onClick={(e) => e.stopPropagation()}>
-            {/* Quantity Stepper */}
-            <div className="flex items-center border border-slate-200 rounded-xl bg-slate-50 overflow-hidden">
-              <button
-                onClick={handleDecrement}
-                className="px-2 py-1.5 text-slate-600 hover:bg-slate-200 hover:text-slate-900 transition-colors cursor-pointer text-xs"
-                title="Decrease quantity"
-              >
-                <Minus className="w-3 h-3" />
-              </button>
-              <span className="px-2 py-1 text-xs font-bold text-slate-900 min-w-[24px] text-center font-mono">
-                {qty}
-              </span>
-              <button
-                onClick={handleIncrement}
-                className="px-2 py-1.5 text-slate-600 hover:bg-slate-200 hover:text-slate-900 transition-colors cursor-pointer text-xs"
-                title="Increase quantity"
-              >
-                <Plus className="w-3 h-3" />
-              </button>
+        {/* Product Content Body */}
+        <div className="p-5 flex-1 flex flex-col justify-between space-y-5">
+          <div className="space-y-2">
+            {/* Unboxed Metadata Row with Typographic Separators (Zero-Pill Discipline) */}
+            <div className="flex items-center flex-wrap gap-1.5 text-[11px] text-stone-500 font-medium">
+              <span className="uppercase tracking-wider text-stone-500">{product.category}</span>
+              <span aria-hidden="true">·</span>
+              <span className="text-stone-700 truncate max-w-[140px]">{product.brand}</span>
+              <span aria-hidden="true">·</span>
+              <span className="font-mono tabular-nums text-stone-700">{product.rating} ★</span>
             </div>
 
-            {/* Add to Cart Button */}
-            <button
-              onClick={handleAdd}
-              className={`flex-1 py-2 px-3 rounded-xl font-bold text-xs flex items-center justify-center gap-1.5 transition-all shadow-sm cursor-pointer ${
-                justAdded
-                  ? 'bg-emerald-600 text-white'
-                  : 'bg-orange-500 hover:bg-orange-600 active:scale-95 text-white shadow-orange-500/20'
-              }`}
+            {/* Product Title (16px SemiBold) */}
+            <h3 className="text-base font-semibold text-stone-950 group-hover:text-orange-600 transition-colors duration-200 line-clamp-2 leading-snug font-display">
+              {product.name}
+            </h3>
+
+            {/* Unboxed Engineering Specs Summary */}
+            {specSummary && (
+              <p className="text-xs text-stone-500 line-clamp-1 font-mono">
+                {specSummary}
+              </p>
+            )}
+          </div>
+
+          {/* Pricing & Purchase Controls */}
+          <div className="pt-4 border-t border-black/[0.06] space-y-3.5">
+            <div className="flex items-baseline justify-between gap-2">
+              <div className="flex items-baseline gap-1">
+                <span className="text-lg font-bold text-stone-950 font-mono tabular-nums">
+                  ₦{product.price.toLocaleString()}
+                </span>
+                <span className="text-xs text-stone-500">/ {product.unit}</span>
+              </div>
+              <span className="text-[11px] text-stone-500 font-mono tabular-nums">
+                {product.stockCount.toLocaleString()} in stock
+              </span>
+            </div>
+
+            {/* Quantity Stepper + Button-in-Button Add CTA */}
+            <div
+              className="flex items-center gap-2"
+              onClick={(e) => e.stopPropagation()}
             >
-              {justAdded ? (
-                <>
-                  <Check className="w-3.5 h-3.5 stroke-[3]" />
-                  <span>Added!</span>
-                </>
-              ) : (
-                <>
-                  <ShoppingCart className="w-3.5 h-3.5" />
-                  <span>Add to Cart</span>
-                </>
-              )}
-            </button>
+              <div className="flex items-center bg-stone-100/90 rounded-full p-0.5">
+                <button
+                  type="button"
+                  onClick={handleDecrement}
+                  className="w-7 h-7 rounded-full flex items-center justify-center text-stone-600 hover:bg-white hover:text-stone-950 transition-colors cursor-pointer"
+                  aria-label="Decrease quantity"
+                >
+                  <Minus className="w-3 h-3 stroke-[1.75]" />
+                </button>
+                <span className="px-2.5 text-xs font-semibold text-stone-950 min-w-[28px] text-center font-mono tabular-nums">
+                  {qty}
+                </span>
+                <button
+                  type="button"
+                  onClick={handleIncrement}
+                  className="w-7 h-7 rounded-full flex items-center justify-center text-stone-600 hover:bg-white hover:text-stone-950 transition-colors cursor-pointer"
+                  aria-label="Increase quantity"
+                >
+                  <Plus className="w-3 h-3 stroke-[1.75]" />
+                </button>
+              </div>
+
+              <button
+                type="button"
+                onClick={handleAdd}
+                className={`group/btn flex-1 pl-4 pr-1.5 py-1.5 rounded-full font-semibold text-xs flex items-center justify-between transition-all duration-500 ease-[cubic-bezier(0.32,0.72,0,1)] active:scale-[0.98] cursor-pointer whitespace-nowrap shrink-0 ${
+                  justAdded
+                    ? 'bg-emerald-700 text-white'
+                    : 'bg-stone-950 hover:bg-orange-600 text-white'
+                }`}
+              >
+                <span>{justAdded ? 'Added to Cart' : 'Add to Order'}</span>
+                <span className="w-6 h-6 rounded-full bg-white/15 flex items-center justify-center transition-transform duration-500 ease-[cubic-bezier(0.32,0.72,0,1)] group-hover/btn:translate-x-0.5 group-hover/btn:-translate-y-0.5">
+                  {justAdded ? (
+                    <Check className="w-3.5 h-3.5 stroke-[2]" />
+                  ) : (
+                    <ArrowUpRight className="w-3.5 h-3.5 stroke-[1.75]" />
+                  )}
+                </span>
+              </button>
+            </div>
           </div>
         </div>
       </div>
-    </div>
+    </article>
   );
 };
