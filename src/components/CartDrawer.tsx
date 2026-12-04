@@ -1,12 +1,19 @@
 import React, { useState } from 'react';
 import {
   X,
+  Trash2,
   Plus,
   Minus,
+  Truck,
+  CreditCard,
+  Building,
+  CheckCircle2,
   FileText,
   Check,
   ShoppingBag,
-  ArrowUpRight,
+  ArrowRight,
+  MapPin,
+  Calendar,
 } from 'lucide-react';
 import {
   CartItem,
@@ -34,11 +41,15 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({
   onClose,
   cartItems,
   onUpdateQuantity,
+  onRemoveItem,
   onClearCart,
   onSaveQuote,
+  zipCode,
   currentUser,
   onOrderCompleted,
 }) => {
+  if (!isOpen) return null;
+
   const defaultAddr =
     currentUser?.savedAddresses.find((a) => a.isDefault) ||
     currentUser?.savedAddresses[0];
@@ -46,7 +57,6 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({
   const [deliveryMethod, setDeliveryMethod] = useState<DeliveryMethod>('standard');
   const [checkoutStep, setCheckoutStep] = useState<'cart' | 'checkout' | 'confirmation'>('cart');
   const [paymentMethod, setPaymentMethod] = useState<'credit_card' | 'invoice_net30' | 'wire_transfer'>('credit_card');
-  const [quoteSavedToast, setQuoteSavedToast] = useState<boolean>(false);
 
   const [jobsiteName, setJobsiteName] = useState(defaultAddr?.label || 'Main Project Site');
   const [address, setAddress] = useState(defaultAddr?.street || 'Plot 14 Admiralty Way, Lekki Phase 1');
@@ -54,11 +64,10 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({
   const [stateCode, setStateCode] = useState(defaultAddr?.state || 'Lagos State');
   const [contactName, setContactName] = useState(currentUser?.name || 'Site Manager');
   const [contactPhone, setContactPhone] = useState(currentUser?.phone || '0803 123 4567');
-  const [poNumber] = useState(`PO-${Math.floor(1000 + Math.random() * 9000)}`);
+  const [poNumber, setPoNumber] = useState(`PO-${Math.floor(1000 + Math.random() * 9000)}`);
   const [completedOrderId, setCompletedOrderId] = useState('');
 
-  if (!isOpen) return null;
-
+  // Subtotal calculation
   const subtotal = cartItems.reduce((sum, item) => {
     const applicableDiscountTier = item.product.bulkDiscount
       .slice()
@@ -80,7 +89,7 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({
   };
 
   const freightFee = freightCosts[deliveryMethod];
-  const tax = Math.round(subtotal * 0.075);
+  const tax = Math.round(subtotal * 0.075); // 7.5% VAT
   const grandTotal = subtotal + freightFee + tax;
 
   const handlePlaceOrder = (e: React.FormEvent) => {
@@ -136,57 +145,47 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({
       status: 'Approved',
     };
     onSaveQuote(newQuote);
-    setQuoteSavedToast(true);
-    setTimeout(() => setQuoteSavedToast(false), 2600);
+    alert('Quote saved to your account successfully!');
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex justify-end bg-stone-950/50 backdrop-blur-sm animate-spring-in">
-      <div className="bg-[#F6F5F2] w-full max-w-lg h-full shadow-2xl flex flex-col justify-between overflow-hidden text-stone-950 border-l border-black/[0.08]">
+    <div className="fixed inset-0 z-50 flex justify-end bg-slate-900/50 backdrop-blur-sm animate-fadeIn">
+      <div className="bg-white w-full max-w-lg h-full shadow-2xl flex flex-col justify-between overflow-hidden text-slate-900">
         {/* Header */}
-        <div className="px-6 py-5 border-b border-black/[0.06] flex items-center justify-between bg-white">
-          <div className="flex items-center gap-2.5">
-            <ShoppingBag className="w-4 h-4 text-orange-600 stroke-[1.75]" />
-            <h2 className="font-display font-bold text-base text-stone-950">
-              {checkoutStep === 'cart' && `Dispatch Order (${cartItems.length})`}
-              {checkoutStep === 'checkout' && 'Jobsite Logistics & Payment'}
-              {checkoutStep === 'confirmation' && 'Dispatch Scheduled'}
+        <div className="p-4 sm:p-5 border-b border-slate-200 flex items-center justify-between bg-slate-50">
+          <div className="flex items-center gap-2">
+            <ShoppingBag className="w-5 h-5 text-orange-500" />
+            <h2 className="font-bold text-base text-slate-900">
+              {checkoutStep === 'cart' && `Shopping Cart (${cartItems.length})`}
+              {checkoutStep === 'checkout' && 'Checkout & Jobsite Dispatch'}
+              {checkoutStep === 'confirmation' && 'Order Confirmed!'}
             </h2>
           </div>
 
           <button
-            type="button"
             onClick={onClose}
-            className="w-8 h-8 bg-stone-100 hover:bg-stone-200 rounded-full flex items-center justify-center text-stone-500 hover:text-stone-950 transition-colors cursor-pointer"
+            className="p-1.5 bg-white hover:bg-slate-200 rounded-full text-slate-500 hover:text-slate-900 transition-all cursor-pointer border border-slate-200"
           >
-            <X className="w-4 h-4 stroke-[1.75]" />
+            <X className="w-4 h-4" />
           </button>
         </div>
 
         {/* STEP 1: CART ITEMS */}
         {checkoutStep === 'cart' && (
           <>
-            <div className="flex-1 overflow-y-auto p-5 space-y-4">
-              {quoteSavedToast && (
-                <div className="p-3.5 bg-emerald-950 text-white text-xs rounded-2xl flex items-center gap-2 font-medium animate-spring-in">
-                  <Check className="w-4 h-4 text-emerald-400 stroke-[2]" />
-                  <span>Formal quote saved to your Saved Quotes archive.</span>
-                </div>
-              )}
-
+            <div className="flex-1 overflow-y-auto p-4 sm:p-5 space-y-4">
               {cartItems.length === 0 ? (
                 <div className="py-20 text-center space-y-3">
-                  <ShoppingBag className="w-10 h-10 text-stone-300 stroke-[1.25] mx-auto" />
-                  <h3 className="font-display font-bold text-stone-800 text-base">Your dispatch cart is empty</h3>
-                  <p className="text-xs text-stone-500 max-w-xs mx-auto">
-                    Select structural steel, Portland cement, hardwood timber, or roofing sheets from the catalog.
+                  <ShoppingBag className="w-12 h-12 text-slate-300 mx-auto" />
+                  <h3 className="font-bold text-slate-700 text-sm">Your cart is empty</h3>
+                  <p className="text-xs text-slate-500 max-w-xs mx-auto">
+                    Explore our certified cement, structural steel rebar, timber, and roofing catalog.
                   </p>
                   <button
-                    type="button"
                     onClick={onClose}
-                    className="px-5 py-2.5 bg-stone-950 text-white font-semibold text-xs rounded-full cursor-pointer"
+                    className="px-4 py-2 bg-orange-500 text-white font-bold text-xs rounded-xl shadow-md cursor-pointer"
                   >
-                    Return to Catalog
+                    Start Shopping
                   </button>
                 </div>
               ) : (
@@ -194,101 +193,96 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({
                   {cartItems.map((item) => (
                     <div
                       key={item.product.id}
-                      className="doppelrand-shell"
+                      className="p-3 bg-slate-50 rounded-2xl border border-slate-200 flex items-center justify-between gap-3"
                     >
-                      <div className="doppelrand-core p-3.5 flex items-center justify-between gap-3">
-                        <img
-                          src={item.product.image}
-                          alt={item.product.name}
-                          referrerPolicy="no-referrer"
-                          className="w-14 h-14 object-cover rounded-2xl bg-stone-100 shrink-0"
-                        />
+                      <img
+                        src={item.product.image}
+                        alt={item.product.name}
+                        referrerPolicy="no-referrer"
+                        className="w-14 h-14 object-cover rounded-xl border border-slate-200 bg-white flex-shrink-0"
+                      />
 
-                        <div className="flex-1 min-w-0">
-                          <h4 className="font-semibold text-xs text-stone-950 truncate">
-                            {item.product.name}
-                          </h4>
-                          <div className="text-[11px] text-stone-500 font-mono tabular-nums">
-                            ₦{item.product.price.toLocaleString()} / {item.product.unit}
-                          </div>
-                          {item.customNote && (
-                            <div className="text-[10px] text-orange-600 truncate mt-0.5">
-                              {item.customNote}
-                            </div>
-                          )}
+                      <div className="flex-1 min-w-0">
+                        <h4 className="font-bold text-xs text-slate-900 truncate">
+                          {item.product.name}
+                        </h4>
+                        <div className="text-[11px] text-slate-500 font-mono">
+                          ₦{item.product.price.toLocaleString()} / {item.product.unit}
                         </div>
-
-                        <div className="flex flex-col items-end gap-1.5 shrink-0">
-                          <span className="font-mono font-bold text-xs text-stone-950 tabular-nums">
-                            ₦{(item.product.price * item.quantity).toLocaleString()}
-                          </span>
-
-                          <div className="flex items-center bg-stone-100 rounded-full p-0.5">
-                            <button
-                              type="button"
-                              onClick={() => onUpdateQuantity(item.product.id, item.quantity - 1)}
-                              className="w-6 h-6 rounded-full flex items-center justify-center text-stone-600 hover:bg-white cursor-pointer"
-                            >
-                              <Minus className="w-3 h-3 stroke-[1.75]" />
-                            </button>
-                            <span className="px-2 text-xs font-semibold text-stone-950 font-mono tabular-nums">
-                              {item.quantity}
-                            </span>
-                            <button
-                              type="button"
-                              onClick={() => onUpdateQuantity(item.product.id, item.quantity + 1)}
-                              className="w-6 h-6 rounded-full flex items-center justify-center text-stone-600 hover:bg-white cursor-pointer"
-                            >
-                              <Plus className="w-3 h-3 stroke-[1.75]" />
-                            </button>
+                        {item.customNote && (
+                          <div className="text-[10px] text-orange-600 truncate mt-0.5">
+                            Note: {item.customNote}
                           </div>
+                        )}
+                      </div>
+
+                      {/* Quantity + Price */}
+                      <div className="flex flex-col items-end gap-1.5 flex-shrink-0">
+                        <span className="font-mono font-bold text-xs text-slate-900">
+                          ₦{(item.product.price * item.quantity).toLocaleString()}
+                        </span>
+
+                        <div className="flex items-center border border-slate-200 rounded-lg bg-white overflow-hidden">
+                          <button
+                            onClick={() => onUpdateQuantity(item.product.id, item.quantity - 1)}
+                            className="p-1 text-slate-600 hover:bg-slate-100 cursor-pointer"
+                          >
+                            <Minus className="w-3 h-3" />
+                          </button>
+                          <span className="px-2 text-xs font-bold text-slate-900 font-mono">
+                            {item.quantity}
+                          </span>
+                          <button
+                            onClick={() => onUpdateQuantity(item.product.id, item.quantity + 1)}
+                            className="p-1 text-slate-600 hover:bg-slate-100 cursor-pointer"
+                          >
+                            <Plus className="w-3 h-3" />
+                          </button>
                         </div>
                       </div>
                     </div>
                   ))}
 
-                  {/* Delivery Fleet Selection */}
-                  <div className="pt-3">
-                    <label className="block text-xs font-semibold text-stone-800 mb-2.5">
-                      Offloading &amp; Fleet Dispatch Mode
+                  {/* Delivery Selection */}
+                  <div className="pt-2">
+                    <label className="block text-xs font-bold text-slate-700 mb-2">
+                      Select Delivery Method
                     </label>
                     <div className="space-y-2 text-xs">
                       {[
                         {
                           id: 'standard',
-                          title: 'Standard Flatbed Truck',
-                          desc: 'Delivered in 24–48 hrs. Offloaded by site crew.',
+                          title: 'Standard Flatbed Delivery',
+                          desc: 'Delivered in 24-48 hrs. Offloaded by site crew.',
                           fee: subtotal > 1000000 ? 0 : 35000,
                         },
                         {
                           id: 'flatbed_crane',
-                          title: 'Hydraulic Boom Crane Offloading',
-                          desc: 'Crane offload directly to upper slab deck or yard.',
+                          title: 'Heavy Boom Crane Offloading',
+                          desc: 'Hydraulic crane offload directly to upper floors / yard.',
                           fee: 95000,
                         },
                         {
                           id: 'express_pickup',
-                          title: 'Self Depot Loading (Ikeja / Lekki)',
-                          desc: 'Staged for pickup within 2 hours at central depot.',
+                          title: 'Self Depot Pickup (Ikeja / Lekki)',
+                          desc: 'Ready for loading within 2 hours at central hub.',
                           fee: 0,
                         },
                       ].map((m) => (
                         <div
                           key={m.id}
                           onClick={() => setDeliveryMethod(m.id as DeliveryMethod)}
-                          className={`p-3.5 rounded-2xl flex items-center justify-between cursor-pointer transition-all ${
+                          className={`p-3 rounded-xl border flex items-center justify-between cursor-pointer transition-all ${
                             deliveryMethod === m.id
-                              ? 'bg-stone-950 text-white'
-                              : 'bg-white ring-1 ring-black/[0.06] text-stone-700 hover:bg-stone-100/70'
+                              ? 'bg-orange-50 border-orange-500 text-orange-950 font-medium'
+                              : 'bg-slate-50 border-slate-200 text-slate-700 hover:bg-slate-100'
                           }`}
                         >
                           <div>
-                            <span className="font-semibold block text-xs">{m.title}</span>
-                            <span className={`text-[10px] ${deliveryMethod === m.id ? 'text-stone-300' : 'text-stone-500'}`}>
-                              {m.desc}
-                            </span>
+                            <span className="font-bold block text-xs">{m.title}</span>
+                            <span className="text-[10px] text-slate-500">{m.desc}</span>
                           </div>
-                          <span className="font-mono font-bold text-xs tabular-nums">
+                          <span className="font-mono font-bold text-xs">
                             {m.fee === 0 ? 'FREE' : `₦${m.fee.toLocaleString()}`}
                           </span>
                         </div>
@@ -301,60 +295,55 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({
 
             {/* Footer Summary */}
             {cartItems.length > 0 && (
-              <div className="p-5 border-t border-black/[0.06] bg-white space-y-4">
-                <div className="space-y-1.5 text-xs text-stone-600">
+              <div className="p-4 sm:p-5 border-t border-slate-200 bg-slate-50 space-y-3">
+                <div className="space-y-1.5 text-xs text-slate-600">
                   <div className="flex justify-between">
-                    <span>Net Materials Subtotal</span>
-                    <span className="font-mono font-semibold text-stone-950 tabular-nums">
+                    <span>Subtotal</span>
+                    <span className="font-mono font-semibold text-slate-900">
                       ₦{subtotal.toLocaleString()}
                     </span>
                   </div>
                   {totalSavings > 0 && (
-                    <div className="flex justify-between text-emerald-700 font-semibold">
-                      <span>Volume Tier Discount</span>
-                      <span className="font-mono tabular-nums">-₦{totalSavings.toLocaleString()}</span>
+                    <div className="flex justify-between text-emerald-600 font-semibold">
+                      <span>Bulk Tier Savings</span>
+                      <span className="font-mono">-₦{totalSavings.toLocaleString()}</span>
                     </div>
                   )}
                   <div className="flex justify-between">
-                    <span>Fleet Logistics</span>
-                    <span className="font-mono font-semibold text-stone-950 tabular-nums">
+                    <span>Delivery Freight</span>
+                    <span className="font-mono font-semibold text-slate-900">
                       {freightFee === 0 ? 'FREE' : `₦${freightFee.toLocaleString()}`}
                     </span>
                   </div>
                   <div className="flex justify-between">
                     <span>VAT (7.5%)</span>
-                    <span className="font-mono font-semibold text-stone-950 tabular-nums">
+                    <span className="font-mono font-semibold text-slate-900">
                       ₦{tax.toLocaleString()}
                     </span>
                   </div>
-                  <div className="flex justify-between text-sm font-bold text-stone-950 pt-2.5 border-t border-black/[0.06]">
-                    <span>Total Payable</span>
-                    <span className="font-mono text-orange-600 tabular-nums">
+                  <div className="flex justify-between text-sm font-black text-slate-900 pt-2 border-t border-slate-200">
+                    <span>Total Amount</span>
+                    <span className="font-mono text-orange-600">
                       ₦{grandTotal.toLocaleString()}
                     </span>
                   </div>
                 </div>
 
-                <div className="flex items-center gap-2.5">
+                <div className="flex gap-2">
                   <button
-                    type="button"
                     onClick={handleSaveAsQuote}
-                    className="px-4 py-3 bg-stone-100 hover:bg-stone-200 text-stone-800 font-semibold text-xs rounded-full transition-colors cursor-pointer flex items-center gap-1.5 whitespace-nowrap shrink-0"
-                    title="Save formal quote"
+                    className="py-2.5 px-3 bg-white hover:bg-slate-100 border border-slate-200 text-slate-700 font-bold text-xs rounded-xl transition-all cursor-pointer"
+                    title="Save Quote"
                   >
-                    <FileText className="w-3.5 h-3.5 stroke-[1.75]" />
-                    <span>Save Quote</span>
+                    <FileText className="w-4 h-4" />
                   </button>
 
                   <button
-                    type="button"
                     onClick={() => setCheckoutStep('checkout')}
-                    className="group flex-1 pl-5 pr-2 py-2 bg-orange-600 hover:bg-orange-500 active:scale-[0.98] text-white font-semibold text-xs sm:text-sm rounded-full transition-all duration-500 ease-[cubic-bezier(0.32,0.72,0,1)] flex items-center justify-between cursor-pointer"
+                    className="flex-1 py-3 bg-orange-500 hover:bg-orange-600 active:scale-95 text-white font-bold text-xs sm:text-sm rounded-xl shadow-md shadow-orange-500/25 transition-all flex items-center justify-center gap-2 cursor-pointer"
                   >
-                    <span>Proceed to Dispatch</span>
-                    <span className="w-8 h-8 rounded-full bg-black/15 flex items-center justify-center transition-transform duration-500 ease-[cubic-bezier(0.32,0.72,0,1)] group-hover:translate-x-0.5 group-hover:-translate-y-0.5">
-                      <ArrowUpRight className="w-4 h-4 stroke-[1.75]" />
-                    </span>
+                    <span>Proceed to Checkout</span>
+                    <ArrowRight className="w-4 h-4" />
                   </button>
                 </div>
               </div>
@@ -365,99 +354,99 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({
         {/* STEP 2: CHECKOUT FORM */}
         {checkoutStep === 'checkout' && (
           <form onSubmit={handlePlaceOrder} className="flex-1 flex flex-col justify-between overflow-hidden">
-            <div className="flex-1 overflow-y-auto p-5 space-y-5 text-xs">
+            <div className="flex-1 overflow-y-auto p-4 sm:p-5 space-y-4 text-xs">
               <button
                 type="button"
                 onClick={() => setCheckoutStep('cart')}
-                className="text-stone-600 font-semibold hover:text-stone-950 cursor-pointer flex items-center gap-1"
+                className="text-orange-600 font-bold hover:underline cursor-pointer flex items-center gap-1"
               >
-                ← Back to Order Summary
+                ← Back to Cart Items
               </button>
 
-              <div className="space-y-3.5">
-                <h3 className="font-display font-bold text-sm text-stone-950">Jobsite Delivery Coordinates</h3>
+              <div className="space-y-3">
+                <h3 className="font-bold text-sm text-slate-900">Jobsite Delivery Address</h3>
 
                 <div>
-                  <label className="block font-medium text-stone-600 mb-1">Project / Site Designation</label>
+                  <label className="block font-semibold text-slate-700 mb-1">Project / Site Name</label>
                   <input
                     type="text"
                     required
                     value={jobsiteName}
                     onChange={(e) => setJobsiteName(e.target.value)}
                     placeholder="e.g. Lekki Phase 1 Commercial Plaza"
-                    className="w-full px-4 py-2.5 bg-white ring-1 ring-black/[0.08] rounded-2xl text-stone-950 focus:outline-none"
+                    className="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-slate-900"
                   />
                 </div>
 
                 <div>
-                  <label className="block font-medium text-stone-600 mb-1">Street Address</label>
+                  <label className="block font-semibold text-slate-700 mb-1">Street Address</label>
                   <input
                     type="text"
                     required
                     value={address}
                     onChange={(e) => setAddress(e.target.value)}
                     placeholder="Plot 14 Admiralty Way"
-                    className="w-full px-4 py-2.5 bg-white ring-1 ring-black/[0.08] rounded-2xl text-stone-950 focus:outline-none"
+                    className="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-slate-900"
                   />
                 </div>
 
-                <div className="grid grid-cols-2 gap-3">
+                <div className="grid grid-cols-2 gap-2">
                   <div>
-                    <label className="block font-medium text-stone-600 mb-1">City</label>
+                    <label className="block font-semibold text-slate-700 mb-1">City</label>
                     <input
                       type="text"
                       required
                       value={city}
                       onChange={(e) => setCity(e.target.value)}
-                      className="w-full px-4 py-2.5 bg-white ring-1 ring-black/[0.08] rounded-2xl text-stone-950 focus:outline-none"
+                      className="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-slate-900"
                     />
                   </div>
                   <div>
-                    <label className="block font-medium text-stone-600 mb-1">State</label>
+                    <label className="block font-semibold text-slate-700 mb-1">State</label>
                     <input
                       type="text"
                       required
                       value={stateCode}
                       onChange={(e) => setStateCode(e.target.value)}
-                      className="w-full px-4 py-2.5 bg-white ring-1 ring-black/[0.08] rounded-2xl text-stone-950 focus:outline-none"
+                      className="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-slate-900"
                     />
                   </div>
                 </div>
 
-                <div className="grid grid-cols-2 gap-3">
+                <div className="grid grid-cols-2 gap-2">
                   <div>
-                    <label className="block font-medium text-stone-600 mb-1">Site Contact Person</label>
+                    <label className="block font-semibold text-slate-700 mb-1">Contact Name</label>
                     <input
                       type="text"
                       required
                       value={contactName}
                       onChange={(e) => setContactName(e.target.value)}
-                      className="w-full px-4 py-2.5 bg-white ring-1 ring-black/[0.08] rounded-2xl text-stone-950 focus:outline-none"
+                      className="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-slate-900"
                     />
                   </div>
                   <div>
-                    <label className="block font-medium text-stone-600 mb-1">Phone Number</label>
+                    <label className="block font-semibold text-slate-700 mb-1">Phone Number</label>
                     <input
                       type="text"
                       required
                       value={contactPhone}
                       onChange={(e) => setContactPhone(e.target.value)}
-                      className="w-full px-4 py-2.5 bg-white ring-1 ring-black/[0.08] rounded-2xl text-stone-950 focus:outline-none"
+                      className="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-slate-900"
                     />
                   </div>
                 </div>
               </div>
 
               {/* Payment Method */}
-              <div className="space-y-2.5 pt-3 border-t border-black/[0.06]">
-                <h3 className="font-display font-bold text-sm text-stone-950">Settlement Terms</h3>
+              <div className="space-y-2 pt-2 border-t border-slate-200">
+                <h3 className="font-bold text-sm text-slate-900">Payment Option</h3>
 
                 <div className="space-y-2">
                   <label
-                    className={`p-3.5 rounded-2xl flex items-center gap-3 cursor-pointer transition-all ${
+                    className={`p-3 rounded-xl border flex items-center gap-3 cursor-pointer ${
                       paymentMethod === 'credit_card'
-                        ? 'bg-stone-950 text-white'
-                        : 'bg-white ring-1 ring-black/[0.08] text-stone-800'
+                        ? 'bg-orange-50 border-orange-500'
+                        : 'bg-slate-50 border-slate-200'
                     }`}
                   >
                     <input
@@ -468,18 +457,16 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({
                       className="accent-orange-500"
                     />
                     <div>
-                      <span className="font-semibold block">Instant Corporate Card / Bank Transfer</span>
-                      <span className={`text-[10px] ${paymentMethod === 'credit_card' ? 'text-stone-300' : 'text-stone-500'}`}>
-                        Immediate dispatch clearance
-                      </span>
+                      <span className="font-bold block text-slate-900">Debit / Credit Card (Paystack & Flutterwave)</span>
+                      <span className="text-[10px] text-slate-500">Instant secure card payment</span>
                     </div>
                   </label>
 
                   <label
-                    className={`p-3.5 rounded-2xl flex items-center gap-3 cursor-pointer transition-all ${
+                    className={`p-3 rounded-xl border flex items-center gap-3 cursor-pointer ${
                       paymentMethod === 'invoice_net30'
-                        ? 'bg-stone-950 text-white'
-                        : 'bg-white ring-1 ring-black/[0.08] text-stone-800'
+                        ? 'bg-orange-50 border-orange-500'
+                        : 'bg-slate-50 border-slate-200'
                     }`}
                   >
                     <input
@@ -490,10 +477,8 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({
                       className="accent-orange-500"
                     />
                     <div>
-                      <span className="font-semibold block">Corporate Net-30 Trade Credit</span>
-                      <span className={`text-[10px] ${paymentMethod === 'invoice_net30' ? 'text-stone-300' : 'text-stone-500'}`}>
-                        Settle within 30 days of verified site offloading
-                      </span>
+                      <span className="font-bold block text-slate-900">Corporate Net-30 Invoicing</span>
+                      <span className="text-[10px] text-slate-500">Pay within 30 days of site delivery</span>
                     </div>
                   </label>
                 </div>
@@ -501,20 +486,17 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({
             </div>
 
             {/* Submit Bar */}
-            <div className="p-5 border-t border-black/[0.06] bg-white space-y-3">
-              <div className="flex justify-between text-sm font-bold text-stone-950">
-                <span>Total Settlement</span>
-                <span className="text-orange-600 font-mono tabular-nums">₦{grandTotal.toLocaleString()}</span>
+            <div className="p-4 sm:p-5 border-t border-slate-200 bg-slate-50 space-y-2">
+              <div className="flex justify-between text-sm font-black text-slate-900">
+                <span>Total Due:</span>
+                <span className="text-orange-600 font-mono">₦{grandTotal.toLocaleString()}</span>
               </div>
 
               <button
                 type="submit"
-                className="group w-full pl-6 pr-2 py-2 bg-orange-600 hover:bg-orange-500 active:scale-[0.98] text-white font-semibold text-xs sm:text-sm rounded-full transition-all duration-500 ease-[cubic-bezier(0.32,0.72,0,1)] flex items-center justify-between cursor-pointer"
+                className="w-full py-3 bg-orange-500 hover:bg-orange-600 active:scale-95 text-white font-bold text-xs sm:text-sm rounded-xl shadow-md shadow-orange-500/25 cursor-pointer transition-all"
               >
-                <span>Confirm &amp; Dispatch Materials</span>
-                <span className="w-8 h-8 rounded-full bg-black/15 flex items-center justify-center transition-transform duration-500 ease-[cubic-bezier(0.32,0.72,0,1)] group-hover:translate-x-0.5 group-hover:-translate-y-0.5">
-                  <ArrowUpRight className="w-4 h-4 stroke-[1.75]" />
-                </span>
+                Place Order & Dispatch Materials
               </button>
             </div>
           </form>
@@ -522,49 +504,40 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({
 
         {/* STEP 3: ORDER CONFIRMATION */}
         {checkoutStep === 'confirmation' && (
-          <div className="flex-1 p-6 sm:p-8 flex flex-col items-center justify-center text-center space-y-5">
-            <div className="w-14 h-14 bg-emerald-950 text-emerald-400 rounded-full flex items-center justify-center">
-              <Check className="w-6 h-6 stroke-[2]" />
+          <div className="flex-1 p-6 sm:p-8 flex flex-col items-center justify-center text-center space-y-4">
+            <div className="w-16 h-16 bg-emerald-100 text-emerald-600 rounded-full flex items-center justify-center shadow-lg">
+              <Check className="w-8 h-8 stroke-[3]" />
             </div>
 
-            <div className="space-y-1.5">
-              <h3 className="text-xl font-bold text-stone-950 font-display">
-                Order #{completedOrderId} Confirmed
-              </h3>
-              <p className="text-xs text-stone-600 max-w-xs mx-auto leading-relaxed">
-                Our depot logistics team is staging your materials for dispatch.
-              </p>
-            </div>
+            <h3 className="text-xl font-black text-slate-900">Order Dispatched Successfully!</h3>
+            <p className="text-xs text-slate-600 max-w-xs">
+              Your order <strong className="text-slate-900 font-mono">#{completedOrderId}</strong> has been logged. Our dispatch team is preparing your building materials for delivery.
+            </p>
 
-            <div className="doppelrand-shell w-full">
-              <div className="doppelrand-core p-4 text-xs text-left space-y-2">
-                <div className="flex justify-between">
-                  <span className="text-stone-500">Destination</span>
-                  <strong className="text-stone-900">{jobsiteName}</strong>
-                </div>
-                <div className="flex justify-between">
-                  <span className="text-stone-500">Site Contact</span>
-                  <span className="text-stone-800">{contactName} ({contactPhone})</span>
-                </div>
-                <div className="flex justify-between pt-1.5 border-t border-black/[0.06]">
-                  <span className="text-stone-500">Total Billed</span>
-                  <strong className="text-orange-600 font-mono tabular-nums">
-                    ₦{grandTotal.toLocaleString()}
-                  </strong>
-                </div>
+            <div className="p-4 bg-slate-50 border border-slate-200 rounded-2xl w-full text-xs text-left space-y-1.5">
+              <div className="flex justify-between">
+                <span className="text-slate-500">Destination:</span>
+                <strong className="text-slate-900">{jobsiteName}</strong>
+              </div>
+              <div className="flex justify-between">
+                <span className="text-slate-500">Contact:</span>
+                <span className="text-slate-800">{contactName} ({contactPhone})</span>
+              </div>
+              <div className="flex justify-between">
+                <span className="text-slate-500">Grand Total:</span>
+                <strong className="text-orange-600 font-mono">₦{grandTotal.toLocaleString()}</strong>
               </div>
             </div>
 
             <button
-              type="button"
               onClick={() => {
                 onClearCart();
                 setCheckoutStep('cart');
                 onClose();
               }}
-              className="w-full py-3 bg-stone-950 hover:bg-orange-600 text-white font-semibold text-xs rounded-full transition-colors cursor-pointer"
+              className="w-full py-3 bg-orange-500 text-white font-bold text-xs rounded-xl shadow-md cursor-pointer"
             >
-              Return to Storefront
+              Continue Shopping
             </button>
           </div>
         )}
