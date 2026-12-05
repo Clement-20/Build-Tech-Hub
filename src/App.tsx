@@ -24,12 +24,11 @@ import {
   UserAddress,
   OrderHistoryItem,
 } from './types';
-import { Building2 } from 'lucide-react';
 
 const INITIAL_DEMO_USER: UserProfile = {
   id: 'usr-vance-construction',
-  name: 'Alex Vance',
-  email: 'alex@vanceconstruction.ng',
+  name: 'Prosper Vance',
+  email: 'prosper@vanceconstruction.ng',
   companyName: 'Vance Infrastructure Ltd',
   phone: '0803 382 9102',
   licenseNumber: 'RC-1092831 / SONCAP',
@@ -40,7 +39,7 @@ const INITIAL_DEMO_USER: UserProfile = {
     {
       id: 'addr-lekki-site',
       label: 'Main Jobsite - Lekki Peninsula Phase 1',
-      recipientName: 'Alex Vance (Site Director)',
+      recipientName: 'Prosper Vance (Site Director)',
       recipientPhone: '0803 382 9102',
       street: 'Plot 14 Admiralty Way, Lekki Phase 1',
       city: 'Lekki / Lagos',
@@ -79,14 +78,14 @@ const INITIAL_DEMO_USER: UserProfile = {
       status: 'Dispatched',
       jobsiteName: 'Main Jobsite - Lekki Peninsula Phase 1',
       items: [
-        { product: INITIAL_PRODUCTS[0], quantity: 10 }, // Steel I-Beams
-        { product: INITIAL_PRODUCTS[2], quantity: 100 }, // Dangote Cement
+        { product: INITIAL_PRODUCTS[0], quantity: 10 },
+        { product: INITIAL_PRODUCTS[5], quantity: 100 },
       ],
-      subtotal: 12500000.0,
-      discountTotal: 1250000.0,
-      freightFee: 120000.0,
-      tax: 843750.0,
-      grandTotal: 12213750.0,
+      subtotal: 5830000.0,
+      discountTotal: 583000.0,
+      freightFee: 95000.0,
+      tax: 393525.0,
+      grandTotal: 5735525.0,
       shippingAddress: {
         id: 'addr-lekki-site',
         label: 'Main Jobsite - Lekki Peninsula Phase 1',
@@ -103,55 +102,24 @@ const INITIAL_DEMO_USER: UserProfile = {
       trackingNumber: 'TRK-BOOM-992014',
       estimatedDelivery: '2026-08-10',
     },
-    {
-      orderId: 'BTH-810932',
-      date: '2026-07-28',
-      status: 'Delivered',
-      jobsiteName: 'HQ Yard & Distribution Hub',
-      items: [
-        { product: INITIAL_PRODUCTS[2], quantity: 100 }, // 2x6 Timber
-        { product: INITIAL_PRODUCTS[3], quantity: 80 }, // Type X Gypsum
-      ],
-      subtotal: 2950.0,
-      discountTotal: 295.0,
-      freightFee: 0.0,
-      tax: 221.25,
-      grandTotal: 2876.25,
-      shippingAddress: {
-        id: 'addr-long-beach',
-        label: 'HQ Yard & Distribution Hub',
-        recipientName: 'Marcus Brody',
-        recipientPhone: '(555) 829-1029',
-        street: '880 Harbor Industrial Rd',
-        city: 'Long Beach',
-        state: 'CA',
-        zipCode: '90802',
-        isDefault: false,
-      },
-      poNumber: 'PO-2026-7712',
-      paymentMethod: 'invoice_net30',
-      trackingNumber: 'TRK-FLAT-110293',
-      estimatedDelivery: '2026-07-30',
-    },
   ],
 };
 
 export default function App() {
-  const [products, setProducts] = useState<Product[]>(INITIAL_PRODUCTS);
+  const [products] = useState<Product[]>(INITIAL_PRODUCTS);
   const [cartItems, setCartItems] = useState<CartItem[]>([
     {
-      product: INITIAL_PRODUCTS[0], // ASTM A36 Steel Beam
+      product: INITIAL_PRODUCTS[0],
       quantity: 2,
       customNote: 'East Warehouse Framing',
     },
     {
-      product: INITIAL_PRODUCTS[1], // Portland Cement
+      product: INITIAL_PRODUCTS[1],
       quantity: 25,
       customNote: 'Slab Footing Mix',
     },
   ]);
 
-  // User account state
   const [currentUser, setCurrentUser] = useState<UserProfile | null>(INITIAL_DEMO_USER);
   const [accountOpen, setAccountOpen] = useState<boolean>(false);
 
@@ -160,7 +128,6 @@ export default function App() {
   const [selectedCategory, setSelectedCategory] = useState<Category>('All');
   const [selectedProduct, setSelectedProduct] = useState<Product | null>(null);
 
-  // Drawer / Modals
   const [cartOpen, setCartOpen] = useState<boolean>(false);
   const [quotesOpen, setQuotesOpen] = useState<boolean>(false);
   const [savedQuotes, setSavedQuotes] = useState<SavedQuote[]>([
@@ -170,29 +137,27 @@ export default function App() {
       title: 'Lekki Commercial Slab Takeoff',
       items: [
         { product: INITIAL_PRODUCTS[0], quantity: 5 },
-        { product: INITIAL_PRODUCTS[2], quantity: 60 },
+        { product: INITIAL_PRODUCTS[5], quantity: 60 },
       ],
-      subtotal: 1085000,
-      discountTotal: 108500,
-      estimatedFreight: 120000,
-      grandTotal: 1096500,
+      subtotal: 3013000,
+      discountTotal: 242500,
+      estimatedFreight: 95000,
+      grandTotal: 2865500,
       status: 'Approved',
     },
   ]);
 
-  // Filter options
   const [filterOptions, setFilterOptions] = useState<FilterOptions>({
     searchQuery: '',
     category: 'All',
     brand: 'All Brands',
     minPrice: 0,
-    maxPrice: 500000,
+    maxPrice: 2000000,
     inStockOnly: false,
     selectedSpecs: {},
     sortBy: 'featured',
   });
 
-  // Section Refs for smooth scrolling
   const calculatorRef = useRef<HTMLDivElement>(null);
   const aiAssistantRef = useRef<HTMLDivElement>(null);
   const catalogRef = useRef<HTMLDivElement>(null);
@@ -209,31 +174,29 @@ export default function App() {
     catalogRef.current?.scrollIntoView({ behavior: 'smooth' });
   };
 
-  // Auth Operations
   const handleLogin = (email: string) => {
     if (email.toLowerCase().includes('vance')) {
       setCurrentUser(INITIAL_DEMO_USER);
     } else {
-      // Create clean new profile
       const newUser: UserProfile = {
         id: `usr-${Date.now()}`,
         name: email.split('@')[0],
-        email: email,
+        email,
         companyName: `${email.split('@')[0].toUpperCase()} Contracting`,
-        phone: '(555) 234-5678',
+        phone: '0803 234 5678',
         role: 'General Contractor',
-        net30CreditLimit: 25000,
+        net30CreditLimit: 25000000,
         creditUsed: 0,
         savedAddresses: [
           {
             id: `addr-${Date.now()}`,
             label: 'Main Project Site',
             recipientName: email.split('@')[0],
-            recipientPhone: '(555) 234-5678',
-            street: '100 Commercial Blvd',
-            city: 'Los Angeles',
-            state: 'CA',
-            zipCode: '90210',
+            recipientPhone: '0803 234 5678',
+            street: 'Plot 100 Commercial Blvd',
+            city: 'Lagos',
+            state: 'Lagos State',
+            zipCode: '101233',
             isDefault: true,
           },
         ],
@@ -249,7 +212,7 @@ export default function App() {
     const newUser: UserProfile = {
       ...userData,
       id: `usr-${Date.now()}`,
-      net30CreditLimit: 50000,
+      net30CreditLimit: 50000000,
       creditUsed: 0,
       savedAddresses: [
         {
@@ -257,10 +220,10 @@ export default function App() {
           label: 'Primary Yard Location',
           recipientName: userData.name,
           recipientPhone: userData.phone,
-          street: '500 Logistics Way',
-          city: 'Los Angeles',
-          state: 'CA',
-          zipCode: '90210',
+          street: 'Plot 500 Logistics Way',
+          city: 'Lagos',
+          state: 'Lagos State',
+          zipCode: '101233',
           isDefault: true,
         },
       ],
@@ -328,7 +291,6 @@ export default function App() {
     setCartOpen(true);
   };
 
-  // Cart operations
   const handleAddToCart = (product: Product, quantity: number, note?: string) => {
     setCartItems((prev) => {
       const existingIndex = prev.findIndex((item) => item.product.id === product.id);
@@ -373,25 +335,19 @@ export default function App() {
     setCartOpen(true);
   };
 
-  // ENHANCED PRODUCT FILTER & SEARCH LOGIC INCLUDING SPECIFICATIONS
   const filteredProducts = useMemo(() => {
     return products
       .filter((p) => {
-        // Category check
         if (selectedCategory !== 'All' && p.category !== selectedCategory) return false;
         if (filterOptions.category !== 'All' && p.category !== filterOptions.category) return false;
-
-        // Brand check
         if (filterOptions.brand !== 'All Brands' && p.brand !== filterOptions.brand) return false;
 
-        // Comprehensive keyword search (Names, Categories, Brands, Description & Specifications)
         const query = searchQuery.toLowerCase().trim();
         if (query) {
           const matchesName = p.name.toLowerCase().includes(query);
           const matchesCategory = p.category.toLowerCase().includes(query);
           const matchesBrand = p.brand.toLowerCase().includes(query);
           const matchesDesc = p.description.toLowerCase().includes(query);
-          // Check specifications object values (e.g., "ASTM A36", "600V", "Sch 40", "5800 PSI")
           const specValuesString = Object.values(p.specifications || {}).join(' ').toLowerCase();
           const matchesSpecs = specValuesString.includes(query);
 
@@ -400,25 +356,26 @@ export default function App() {
           }
         }
 
-        // Key Specification Dropdown filters (Material / Grade, Dimensions, Rating)
         if (filterOptions.selectedSpecs) {
           const specsObj = p.specifications || {};
           const specString = (Object.values(specsObj).join(' ') + ' ' + p.description).toLowerCase();
 
-          for (const [key, filterVal] of Object.entries(filterOptions.selectedSpecs)) {
+          for (const [, filterVal] of Object.entries(filterOptions.selectedSpecs)) {
             if (!filterVal) continue;
             const valStr = String(filterVal);
-            const term = valStr.toLowerCase().replace('all materials', '').replace('all dimensions', '').replace('all ratings', '').trim();
+            const term = valStr
+              .toLowerCase()
+              .replace('all materials', '')
+              .replace('all dimensions', '')
+              .replace('all ratings', '')
+              .trim();
             if (term && !specString.includes(term)) {
               return false;
             }
           }
         }
 
-        // Price check
         if (p.price > filterOptions.maxPrice) return false;
-
-        // Stock check
         if (filterOptions.inStockOnly && !p.inStock) return false;
 
         return true;
@@ -466,11 +423,14 @@ export default function App() {
   }, 0);
 
   return (
-    <div className="min-h-screen bg-slate-50 text-slate-900 font-sans selection:bg-orange-500 selection:text-white flex flex-col pb-16 md:pb-0">
+    <div id="top" className="min-h-[100dvh] bg-[#F6F5F2] text-stone-950 font-sans selection:bg-orange-600 selection:text-white flex flex-col pb-20 md:pb-0 relative">
+      {/* Subtle Fixed GPU-Safe Film Grain Overlay */}
+      <div className="film-grain-overlay" aria-hidden="true" />
+
       {/* PWA Install Banner */}
       <InstallAppBanner />
 
-      {/* Header */}
+      {/* Floating Island Header (Strict 3-Zone Contract) */}
       <Header
         searchQuery={searchQuery}
         onSearchChange={setSearchQuery}
@@ -484,33 +444,40 @@ export default function App() {
         currentUser={currentUser}
         onScrollToCalculators={handleScrollToCalculators}
         onScrollToAiAssistant={handleScrollToAiAssistant}
+        onScrollToCatalog={handleScrollToCatalog}
         zipCode={zipCode}
         onChangeZipCode={setZipCode}
       />
 
-      {/* Main Container */}
-      <main className="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8">
-        {/* Hero Section */}
+      {/* Main Content Container */}
+      <main className="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+        {/* Editorial Split Hero Section */}
         <HeroBanner
           onBrowseAll={handleScrollToCatalog}
           onOpenCalculator={handleScrollToCalculators}
           onOpenAiAssistant={handleScrollToAiAssistant}
+          searchQuery={searchQuery}
+          onSearchChange={setSearchQuery}
+          zipCode={zipCode}
+          onChangeZipCode={setZipCode}
         />
 
-        {/* Product Catalog Section - Front & Center */}
-        <div ref={catalogRef} className="pt-2">
-          <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-2">
-            <div>
-              <span className="text-xs font-bold text-orange-600 uppercase tracking-wider">
-                Direct Building Materials
-              </span>
-              <h2 className="text-2xl sm:text-3xl font-black text-slate-900 tracking-tight">
-                {selectedCategory === 'All' ? 'Building Materials Catalog' : `${selectedCategory}`}
+        {/* 01. Material Specifications Catalog */}
+        <section ref={catalogRef} className="py-12 md:py-20">
+          <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
+            <div className="space-y-1.5">
+              <div className="flex items-center gap-2 text-xs font-medium text-stone-500">
+                <span className="text-orange-600 font-semibold">01. Certified Inventory</span>
+                <span aria-hidden="true">·</span>
+                <span>Wholesale Tier Pricing</span>
+              </div>
+              <h2 className="text-2xl sm:text-3xl lg:text-4xl font-bold text-stone-950 tracking-tight font-display">
+                {selectedCategory === 'All' ? 'Structural Materials Catalog' : selectedCategory}
               </h2>
             </div>
           </div>
 
-          {/* Filter Bar */}
+          {/* Machined Filter Deck */}
           <FilterBar
             filterOptions={filterOptions}
             onFilterChange={setFilterOptions}
@@ -520,7 +487,7 @@ export default function App() {
                 category: 'All',
                 brand: 'All Brands',
                 minPrice: 0,
-                maxPrice: 500000,
+                maxPrice: 2000000,
                 inStockOnly: false,
                 selectedSpecs: {},
                 sortBy: 'featured',
@@ -535,36 +502,40 @@ export default function App() {
             onCategoryChange={setSelectedCategory}
           />
 
-          {/* Product Grid */}
+          {/* 3-Column Architectural Product Grid (Generous Gap-8) */}
           {filteredProducts.length === 0 ? (
-            <div className="py-20 text-center bg-white rounded-3xl border border-slate-200 my-6 space-y-3 shadow-sm">
-              <Building2 className="w-12 h-12 text-slate-300 mx-auto" />
-              <h3 className="text-lg font-bold text-slate-800">No matching building materials found</h3>
-              <p className="text-xs text-slate-500 max-w-sm mx-auto">
-                Try selecting a different category or clearing your search term.
-              </p>
-              <button
-                onClick={() => {
-                  setSearchQuery('');
-                  setSelectedCategory('All');
-                  setFilterOptions({
-                    searchQuery: '',
-                    category: 'All',
-                    brand: 'All Brands',
-                    minPrice: 0,
-                    maxPrice: 500000,
-                    inStockOnly: false,
-                    selectedSpecs: {},
-                    sortBy: 'featured',
-                  });
-                }}
-                className="px-4 py-2 bg-orange-500 hover:bg-orange-600 text-white rounded-xl text-xs font-bold shadow-md cursor-pointer"
-              >
-                Reset Catalog Filters
-              </button>
+            <div className="doppelrand-shell my-8">
+              <div className="doppelrand-core py-20 px-6 text-center space-y-4">
+                <h3 className="text-lg font-bold text-stone-900 font-display">
+                  No matching material specifications found
+                </h3>
+                <p className="text-xs text-stone-500 max-w-sm mx-auto">
+                  Adjust your active category filter or clear the search query to view all certified stock.
+                </p>
+                <button
+                  type="button"
+                  onClick={() => {
+                    setSearchQuery('');
+                    setSelectedCategory('All');
+                    setFilterOptions({
+                      searchQuery: '',
+                      category: 'All',
+                      brand: 'All Brands',
+                      minPrice: 0,
+                      maxPrice: 2000000,
+                      inStockOnly: false,
+                      selectedSpecs: {},
+                      sortBy: 'featured',
+                    });
+                  }}
+                  className="px-6 py-2.5 bg-stone-950 hover:bg-orange-600 text-white rounded-full text-xs font-semibold transition-colors cursor-pointer"
+                >
+                  Reset Catalog Filters
+                </button>
+              </div>
             </div>
           ) : (
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6 my-6">
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7 my-8">
               {filteredProducts.map((product) => (
                 <ProductCard
                   key={product.id}
@@ -575,14 +546,14 @@ export default function App() {
               ))}
             </div>
           )}
-        </div>
+        </section>
 
-        {/* Interactive Jobsite Material Calculators */}
+        {/* 02. Interactive Jobsite Material Calculators */}
         <div ref={calculatorRef}>
           <Calculators products={products} onAddToCart={handleAddToCart} />
         </div>
 
-        {/* AI Project Materials Takeoff Advisor */}
+        {/* 03. AI Project Materials Takeoff Advisor */}
         <div ref={aiAssistantRef}>
           <AiProjectAssistant
             products={products}
@@ -595,7 +566,7 @@ export default function App() {
       {/* Footer */}
       <Footer />
 
-      {/* Modals & Slide-Overs */}
+      {/* Modals & Drawers */}
       <ProductModal
         product={selectedProduct}
         onClose={() => setSelectedProduct(null)}
